@@ -1,0 +1,42 @@
+---
+/**
+ * Ithaca page infographic: a 10 x 10 waffle grid of Ithaca's occupied homes, one square
+ * per percent. ACS 2020-2024 5-year estimates (Census Reporter, table B25003): 70.4%
+ * renter-occupied, 29.6% owner-occupied, rounded to 70 and 30 squares.
+ * The legend lists the kinds of deadbolt work each group typically books (generic, no stats).
+ */
+const cell = 24, gap = 5, ox = 40, oy = 50;
+const cells = Array.from({ length: 100 }, (_, i) => ({ c: i % 10, r: Math.floor(i / 10), rented: i < 70 }));
+const lx = 370;
+---
+<svg class="itg" viewBox="0 0 720 380" role="img" aria-labelledby="itg-t itg-d">
+  <title id="itg-t">Seven in ten occupied homes in Ithaca are rented</title>
+  <desc id="itg-d">A grid of 100 squares, each standing for one percent of Ithaca's occupied homes. Seventy squares are rented homes and thirty are owner-occupied, from Census estimates of 70.4 percent and 29.6 percent. A legend notes what each group usually asks a deadbolt locksmith for: in rented homes, landlords book rekeys between leases and repairs reported by tenants, and tenants ask about stuck locks and lost keys, after checking with the landlord; owners book new deadbolt installations, upgrades and matching keys.</desc>
+  <text class="hd" x={ox} y="32">ITHACA, OCCUPIED HOMES (1 SQUARE = 1%)</text>
+  {cells.map((d) => (
+    <rect class={d.rented ? 'sq r' : 'sq o'} x={ox + d.c * (cell + gap)} y={oy + d.r * (cell + gap)} width={cell} height={cell} rx="3" />
+  ))}
+  <rect class="sq r" x={lx} y="58" width="22" height="22" rx="3" />
+  <text class="big" x={lx + 36} y="76">70 RENTED</text>
+  <text class="sm" x={lx + 36} y="96">70.4% of occupied homes</text>
+  <text class="sm" x={lx + 36} y="120">Landlords: rekeys between leases,</text>
+  <text class="sm" x={lx + 36} y="137">repairs that tenants report</text>
+  <text class="sm" x={lx + 36} y="158">Tenants: stuck locks, lost keys,</text>
+  <text class="sm" x={lx + 36} y="175">after asking the landlord</text>
+  <rect class="sq o" x={lx} y="214" width="22" height="22" rx="3" />
+  <text class="big" x={lx + 36} y="232">30 OWNER-OCCUPIED</text>
+  <text class="sm" x={lx + 36} y="252">29.6% of occupied homes</text>
+  <text class="sm" x={lx + 36} y="276">New installs, upgrades,</text>
+  <text class="sm" x={lx + 36} y="293">matching keys across doors</text>
+  <text class="foot" x={ox} y="366">CENSUS ACS 2020-2024 ESTIMATES, ROUNDED TO WHOLE PERCENT</text>
+</svg>
+
+<style>
+  .itg { width: 100%; height: auto; font-family: var(--font-mono); }
+  .sq.r { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .sq.o { fill: #14171c; }
+  .hd { fill: #7a5a1c; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  .big { fill: currentColor; font-size: 15px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 12px; letter-spacing: .02em; }
+  .foot { fill: #5b6470; font-size: 11px; letter-spacing: .05em; }
+</style>

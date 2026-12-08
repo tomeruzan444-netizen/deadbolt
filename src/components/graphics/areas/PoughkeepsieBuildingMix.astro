@@ -1,0 +1,83 @@
+---
+/**
+ * Poughkeepsie page infographic: 100% stacked bars of housing by building type, City of
+ * Poughkeepsie vs Dutchess County, plus share of housing built before 1950.
+ * Source: 2020-2024 Dutchess County / City of Poughkeepsie Consolidated Plan (HUD), about 2011-2015 ACS:
+ * city 2-4 units 39%, single-family detached 28% (county 64%); built before 1950 city 48%, county 22%.
+ * "All other types" is the remainder (100 - listed shares), not a separate figure.
+ */
+const x0 = 200, W = 480;
+const px = (p: number) => (p / 100) * W;
+const mix = [
+  { k: 'CITY OF POUGHKEEPSIE', segs: [{ p: 28, c: 'sf', t: '28%' }, { p: 39, c: 'mu', t: '39%' }, { p: 33, c: 'ot', t: '33%' }] },
+  { k: 'DUTCHESS COUNTY', segs: [{ p: 64, c: 'sf', t: '64%' }, { p: 36, c: 'ot', t: '36%' }] },
+];
+const old = [
+  { k: 'CITY', p: 48 },
+  { k: 'COUNTY', p: 22 },
+];
+---
+<svg class="pkbm" viewBox="0 0 720 370" role="img" aria-labelledby="pkbm-t pkbm-d">
+  <title id="pkbm-t">Housing by building type in the City of Poughkeepsie compared with Dutchess County</title>
+  <desc id="pkbm-d">Two stacked bars, each adding to 100 percent. City of Poughkeepsie: 28 percent single-family detached, 39 percent in buildings with 2 to 4 units, the most common type, and 33 percent all other types. Dutchess County: 64 percent single-family detached and 36 percent all other types. Below, the share of housing built before 1950: 48 percent in the city and 22 percent in the county. Source: the Dutchess County and City of Poughkeepsie Consolidated Plan.</desc>
+  <text class="ttl" x="10" y="26">HOUSING BY BUILDING TYPE (100%)</text>
+  {mix.map((r, i) => {
+    const y = 48 + i * 62;
+    let acc = 0;
+    return (
+      <g>
+        <text class="k" x="10" y={y + 25}>{r.k}</text>
+        {r.segs.map((s) => {
+          const x = x0 + px(acc);
+          acc += s.p;
+          return (
+            <g>
+              <rect class={`seg ${s.c}`} x={x} y={y} width={px(s.p)} height="38" />
+              <text class={`pct ${s.c}`} x={x + px(s.p) / 2} y={y + 24} text-anchor="middle">{s.t}</text>
+            </g>
+          );
+        })}
+      </g>
+    );
+  })}
+  <rect class="seg sf" x="200" y="182" width="14" height="14" />
+  <text class="sm" x="220" y="194">SINGLE-FAMILY DETACHED</text>
+  <rect class="seg mu" x="410" y="182" width="14" height="14" />
+  <text class="sm" x="430" y="194">2-4 UNITS</text>
+  <rect class="seg ot" x="520" y="182" width="14" height="14" />
+  <text class="sm" x="540" y="194">ALL OTHER TYPES</text>
+
+  <line class="rule" x1="10" x2="710" y1="216" y2="216" />
+  <text class="ttl" x="10" y="244">BUILT BEFORE 1950</text>
+  {old.map((r, i) => {
+    const y = 260 + i * 38;
+    return (
+      <g>
+        <text class="k" x="10" y={y + 18}>{r.k}</text>
+        <rect class="track" x={x0} y={y} width={W} height="26" />
+        <rect class={i === 0 ? 'seg mu' : 'seg sf'} x={x0} y={y} width={px(r.p)} height="26" />
+        <text class="val" x={x0 + px(r.p) + 8} y={y + 18}>{`${r.p}%`}</text>
+      </g>
+    );
+  })}
+  <text class="foot" x="10" y="358">SOURCE: DUTCHESS COUNTY / CITY OF POUGHKEEPSIE CONSOLIDATED PLAN</text>
+</svg>
+
+<style>
+  .pkbm { width: 100%; height: auto; font-family: var(--font-mono); }
+  .ttl { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .k { fill: #7a5a1c; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; }
+  .seg { stroke: #fffdf8; stroke-width: 1.5; }
+  .seg.sf { fill: #14171c; }
+  .seg.mu { fill: #c9a24a; }
+  .seg.ot { fill: #e4ddcd; }
+  .track { fill: #f3efe6; stroke: #cfc8b8; stroke-width: 1; }
+  .pct { font-size: 14px; font-weight: 700; }
+  .pct.sf { fill: #fff; }
+  .pct.mu { fill: #14171c; }
+  .pct.ot { fill: #5b6470; }
+  .val { fill: currentColor; font-size: 14px; font-weight: 700; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .rule { stroke: #cfc8b8; stroke-width: 1; }
+  .foot { fill: #5b6470; font-size: 11px; letter-spacing: .06em; }
+</style>

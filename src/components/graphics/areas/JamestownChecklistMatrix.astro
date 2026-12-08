@@ -1,0 +1,67 @@
+---
+/**
+ * Jamestown page infographic: checklist matrix. Rows = door and window lines from the City of Jamestown
+ * Property Maintenance Self Inspection Checklist (Department of Development); columns = what the line asks,
+ * what fails on a deadbolt, the typical fix. Row items quote the city checklist; columns 2-4 are our reading.
+ */
+const cols = [
+  { x: 12, w: 172, h: 'CHECKLIST LINE' },
+  { x: 190, w: 172, h: 'WHAT IT ASKS' },
+  { x: 368, w: 172, h: 'FAILS ON A DEADBOLT' },
+  { x: 546, w: 162, h: 'TYPICAL FIX' },
+];
+const rows = [
+  { g: 'EXTERIOR DOOR', item: 'WEATHER TIGHT', c: [['Door seals against', 'wind and snow'], ['Thicker seal pushes', 'door off line'], ['Move the strike,', 'keep the seal']] },
+  { g: 'EXTERIOR DOOR', item: 'SECURE HINGES/LOCKS', c: [['Lock holds the', 'door shut'], ['Short throw, loose', 'strike screws'], ['Full throw, long', 'screws to framing']] },
+  { g: 'INTERIOR DOOR', item: 'SECURE HINGES/LOCKS', c: [['Unit door locks,', 'hangs firmly'], ['Sagging hinge,', 'bolt rubs strike'], ['Longer hinge', 'screws, realign']] },
+  { g: 'INTERIOR DOOR', item: 'FITS FRAME', c: [['Even gap, closes', 'without binding'], ['Bolt drags or', 'stops short'], ['Adjust strike or', 'rehang the door']] },
+  { g: 'WINDOWS', item: 'SECURE + ESCAPE', c: [['Locks hold, open', 'fast from inside'], ['Keyed lock on an', 'escape route'], ['Thumb-turn, single', 'cylinder only']] },
+];
+const top = 62, rh = 62;
+---
+<svg class="jcm" viewBox={`0 0 720 ${top + rows.length * rh + 44}`} role="img" aria-labelledby="jcm-t jcm-d">
+  <title id="jcm-t">Jamestown self inspection checklist lines read for a deadbolt</title>
+  <desc id="jcm-d">A table with five rows from the City of Jamestown Property Maintenance Self Inspection Checklist and three columns: what the line asks, what fails on a deadbolt, and the typical fix. Exterior door, weather tight: a thicker seal can push the door off line; move the strike and keep the seal. Exterior door, secure hinges and locks: short throw or loose strike screws fail it; restore full throw with long screws into the framing. Interior door, secure hinges and locks: a sagging hinge makes the bolt rub; use longer hinge screws and realign. Interior door, fits frame: the bolt drags or stops short; adjust the strike or rehang the door. Windows, secure with emergency escape capabilities: a keyed lock on an escape route fails; use thumb-turn, single cylinder hardware.</desc>
+  {cols.map((c, i) => (
+    <g>
+      <rect class={i === 0 ? 'hd k' : 'hd'} x={c.x} y="14" width={c.w} height="36" rx="3" />
+      <text class={i === 0 ? 'ht k' : 'ht'} x={c.x + 10} y="37">{c.h}</text>
+    </g>
+  ))}
+  {rows.map((r, i) => {
+    const y = top + i * rh;
+    return (
+      <g>
+        <rect class={i % 2 ? 'row' : 'row alt'} x="12" y={y} width="696" height={rh - 4} />
+        <rect class="box" x="22" y={y + 12} width="12" height="12" />
+        <path class="chk" d={`M24 ${y + 18}l3 3 5-6`} />
+        <text class="g" x="42" y={y + 22}>{r.g}</text>
+        <text class="it" x="22" y={y + 42}>{r.item}</text>
+        {r.c.map((cell, j) => (
+          <g>
+            <text class={j === 1 ? 'cl f' : 'cl'} x={cols[j + 1].x + 10} y={y + 24}>{cell[0]}</text>
+            <text class={j === 1 ? 'cl f' : 'cl'} x={cols[j + 1].x + 10} y={y + 41}>{cell[1]}</text>
+          </g>
+        ))}
+      </g>
+    );
+  })}
+  <text class="foot" x="12" y={top + rows.length * rh + 22}>LINES: CITY OF JAMESTOWN SELF INSPECTION CHECKLIST. COLUMNS 2-4: OUR READING FOR DEADBOLTS.</text>
+</svg>
+
+<style>
+  .jcm { width: 100%; height: auto; font-family: var(--font-mono); }
+  .hd { fill: #f3e7cc; stroke: #7a5a1c; stroke-width: 1; }
+  .hd.k { fill: #14171c; stroke: none; }
+  .ht { fill: #7a5a1c; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+  .ht.k { fill: #fff; }
+  .row { fill: #fffdf8; }
+  .row.alt { fill: #f7f4ec; }
+  .box { fill: #fff; stroke: #14171c; stroke-width: 1.2; }
+  .chk { fill: none; stroke: #b8862b; stroke-width: 1.8; }
+  .g { fill: #5b6470; font-size: 11px; letter-spacing: .05em; }
+  .it { fill: currentColor; font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+  .cl { fill: #14171c; font-size: 12px; }
+  .cl.f { fill: #7a5a1c; }
+  .foot { fill: #5b6470; font-size: 11px; letter-spacing: .03em; }
+</style>

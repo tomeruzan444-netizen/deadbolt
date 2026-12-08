@@ -1,0 +1,66 @@
+---
+/**
+ * NYC page infographic: elevation of an apartment entrance door in a class A multiple dwelling,
+ * with numbered callouts for the hardware NYC law requires (HMC 27-2041, 27-2043; BC 1010.4.2)
+ * and the optional tenant lock allowed by Multiple Dwelling Law 51-c.
+ * Door drawn at roughly 1 in = 3.4 px (36 x 80 in door).
+ */
+const dx = 120, dy = 30, dw = 122, dh = 272;
+const items = [
+  { n: 1, y: dy + 70, label: 'PEEPHOLE / VIEWER', note: 'owner installs: HMC 27-2041', ax: dx + dw / 2, ay: dy + 70 },
+  { n: 2, y: dy + 112, label: 'CHAIN DOOR GUARD', note: 'partial opening: HMC 27-2043(b)', ax: dx + dw - 10, ay: dy + 118 },
+  { n: 3, y: dy + 148, label: 'HEAVY-DUTY DEADBOLT', note: 'key outside, thumb-turn inside', ax: dx + dw - 18, ay: dy + 148 },
+  { n: 4, y: dy + 186, label: 'HEAVY-DUTY LATCH SET', note: 'owner provides lock + 1 key', ax: dx + dw - 18, ay: dy + 182 },
+  { n: 5, y: dy + 232, label: 'TENANT’S OWN LOCK (OPTIONAL)', note: 'MDL 51-c: max 3 in circumference', ax: dx + dw - 18, ay: dy + 120 },
+];
+const lx = 330;
+---
+<svg class="nycd" viewBox="0 0 720 340" role="img" aria-labelledby="nycd-t nycd-d">
+  <title id="nycd-t">Hardware required on a New York City apartment entrance door</title>
+  <desc id="nycd-d">Front view of an apartment entrance door with five numbered callouts. One, a peephole, required by Housing Maintenance Code section 27-2041. Two, a chain door guard that allows partial opening. Three, a heavy-duty deadbolt operated by a key outside and a thumb-turn inside. Four, a heavy-duty latch set; the owner provides the lock and at least one key. Five, optional: a lock the tenant may add under Multiple Dwelling Law section 51-c, no more than 3 inches in circumference, with a duplicate key for the landlord on request.</desc>
+  <!-- frame + door -->
+  <rect class="frame" x={dx - 12} y={dy - 12} width={dw + 24} height={dh + 12} />
+  <rect class="door" x={dx} y={dy} width={dw} height={dh} />
+  <rect class="panel" x={dx + 14} y={dy + 16} width={dw - 28} height="96" />
+  <rect class="panel" x={dx + 14} y={dy + 168} width={dw - 28} height="88" />
+  <line class="floor" x1="40" x2="300" y1={dy + dh} y2={dy + dh} />
+  <!-- hardware -->
+  <circle class="hw" cx={dx + dw / 2} cy={dy + 70} r="4" />
+  <path class="chain" d={`M${dx + dw - 30} ${dy + 112} q8 10 20 6`} />
+  <rect class="hw" x={dx + dw - 26} y={dy + 106} width="8" height="12" rx="1" />
+  <circle class="hw brass" cx={dx + dw - 18} cy={dy + 120} r="5" />
+  <circle class="hw brass" cx={dx + dw - 18} cy={dy + 148} r="8" />
+  <rect class="hw brass" x={dx + dw - 22} y={dy + 176} width="9" height="20" rx="2" />
+  <rect class="lever" x={dx + dw - 46} y={dy + 186} width="28" height="5" rx="2" />
+  <!-- dimension: door height -->
+  <path class="dim" d={`M${dx - 34} ${dy}v${dh} M${dx - 40} ${dy}h12 M${dx - 40} ${dy + dh}h12`} />
+  <text class="sm" x={dx - 98} y={dy + dh / 2}>APT DOOR</text>
+  {items.map((it) => (
+    <g>
+      <path class="lead" d={`M${it.ax + 8} ${it.ay}L${lx - 26} ${it.y}H${lx - 8}`} />
+      <circle class="num" cx={lx - 8} cy={it.y} r="10" />
+      <text class="numt" x={lx - 8} y={it.y + 4} text-anchor="middle">{it.n}</text>
+      <text class="lab" x={lx + 10} y={it.y + 1}>{it.label}</text>
+      <text class="sm" x={lx + 10} y={it.y + 17}>{it.note}</text>
+    </g>
+  ))}
+  <text class="sm" x={lx + 10} y={dy + 290}>1 TO 4: OWNER'S DUTY IN A CLASS A MULTIPLE DWELLING</text>
+</svg>
+
+<style>
+  .nycd { width: 100%; height: auto; font-family: var(--font-mono); }
+  .frame { fill: #efe2c6; stroke: #7a5a1c; stroke-width: 1.1; }
+  .door { fill: #fffdf8; stroke: #14171c; stroke-width: 1.4; }
+  .panel { fill: none; stroke: #8c949f; stroke-width: 1; }
+  .floor { stroke: #14171c; stroke-width: 1.2; }
+  .hw { fill: #4a525e; stroke: #14171c; stroke-width: 1; }
+  .hw.brass { fill: #c9a24a; stroke: #7a5a1c; }
+  .lever { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .chain { fill: none; stroke: #4a525e; stroke-width: 1.5; stroke-dasharray: 2 2; }
+  .dim { fill: none; stroke: #8c949f; stroke-width: 1; }
+  .lead { fill: none; stroke: #b8862b; stroke-width: 1; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 11px; font-weight: 700; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+</style>

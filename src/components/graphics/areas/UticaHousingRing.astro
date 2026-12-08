@@ -1,0 +1,63 @@
+---
+/**
+ * Utica page infographic: donut of Utica housing units by year built.
+ * Source: ACS 2020-2024 5-year estimates (Census Reporter, table B25034), 28,364 units.
+ * 1939 or earlier = 49.7%; built before 1980 = 86.8%, so 1940-1979 = 86.8 - 49.7 = 37.1%;
+ * 1980 or later = 100 - 86.8 = 13.2%. Median year built 1940 (B25035).
+ */
+const cx = 190, cy = 190, r = 120, sw = 54;
+const C = 2 * Math.PI * r;
+const parts = [
+  { pct: 49.7, cls: 'a', label: '1939 OR EARLIER', val: '49.7%' },
+  { pct: 37.1, cls: 'b', label: '1940 TO 1979', val: '37.1%' },
+  { pct: 13.2, cls: 'c', label: '1980 OR LATER', val: '13.2%' },
+];
+let acc = 0;
+const segs = parts.map((p) => {
+  const len = (p.pct / 100) * C;
+  const s = { ...p, dash: `${len} ${C - len}`, off: -acc };
+  acc += len;
+  return s;
+});
+const lx = 390;
+---
+<svg class="utr" viewBox="0 0 720 390" role="img" aria-labelledby="utr-t utr-d">
+  <title id="utr-t">Utica homes by the year they were built</title>
+  <desc id="utr-d">A ring chart of Utica's roughly 28,364 housing units. About 49.7 percent were built in 1939 or earlier, about 37.1 percent between 1940 and 1979, and about 13.2 percent in 1980 or later. Together, about 86.8 percent predate 1980. The median year built is 1940. Census ACS 2020 to 2024 estimates.</desc>
+  <g transform={`rotate(-90 ${cx} ${cy})`}>
+    {segs.map((s) => (
+      <circle class={`seg ${s.cls}`} cx={cx} cy={cy} r={r} stroke-width={sw} stroke-dasharray={s.dash} stroke-dashoffset={s.off} />
+    ))}
+  </g>
+  <text class="big" x={cx} y={cy - 4} text-anchor="middle">86.8%</text>
+  <text class="sm" x={cx} y={cy + 18} text-anchor="middle">BUILT BEFORE 1980</text>
+  <text class="sm" x={cx} y={cy + 36} text-anchor="middle">MEDIAN YEAR: 1940</text>
+  {segs.map((s, i) => (
+    <g>
+      <rect class={`key ${s.cls}`} x={lx} y={70 + i * 62} width="22" height="22" rx="3" />
+      <text class="lab" x={lx + 36} y={86 + i * 62}>{s.label}</text>
+      <text class="val" x={lx + 36} y={108 + i * 62}>{s.val}</text>
+    </g>
+  ))}
+  <line class="rule" x1={lx} x2="700" y1="262" y2="262" />
+  <text class="sm" x={lx} y="284">ABOUT 28,364 HOUSING UNITS</text>
+  <text class="sm" x={lx} y="304">ACS 2020-2024 5-YEAR ESTIMATES</text>
+  <text class="sm" x={lx} y="324">MIDDLE AND LAST SHARES DERIVED</text>
+  <text class="sm" x={lx} y="344">FROM THE 49.7% AND 86.8% FIGURES</text>
+</svg>
+
+<style>
+  .utr { width: 100%; height: auto; font-family: var(--font-mono); }
+  .seg { fill: none; }
+  .seg.a { stroke: #7a5a1c; }
+  .seg.b { stroke: #c9a24a; }
+  .seg.c { stroke: #8c949f; }
+  .key.a { fill: #7a5a1c; }
+  .key.b { fill: #c9a24a; }
+  .key.c { fill: #8c949f; }
+  .big { fill: currentColor; font-family: var(--font-display); font-size: 34px; font-weight: 700; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .val { fill: #7a5a1c; font-size: 15px; font-weight: 700; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .rule { stroke: #cfc8b8; stroke-width: 1; }
+</style>

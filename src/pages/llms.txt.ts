@@ -1,7 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection, getEntry } from 'astro:content';
 import { site, absUrl, hasPhone, hasEmail } from '../config/site';
-import { serviceUrl, guideUrl } from '../lib/urls';
+import { serviceUrl, guideUrl, areaUrl } from '../lib/urls';
+import { builtAreas } from '../lib/areas';
+import { isLive } from '../lib/area-gate.mjs';
 
 export const GET: APIRoute = async () => {
   const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -34,6 +36,16 @@ export const GET: APIRoute = async () => {
   for (const s of services) lines.push(`- [${s.data.title}](${absUrl(serviceUrl(s.id))}): ${s.data.cardBlurb}`);
   lines.push('', '## Deadbolt guides');
   for (const g of guides) lines.push(`- [${g.data.title}](${absUrl(guideUrl(g.id))}): ${g.data.cardBlurb}`);
+  const areas = (await builtAreas()).filter((a) => isLive(a.data));
+  const states = areas.filter((a) => a.data.kind === 'state').sort((a, b) => a.data.title.localeCompare(b.data.title));
+  if (states.length) {
+    lines.push('', '## Service areas');
+    for (const s of states) {
+      lines.push(`- [${s.data.title}](${absUrl(areaUrl(s.id))}): ${s.data.cardBlurb}`);
+      for (const c of areas.filter((a) => a.data.state === s.id).sort((a, b) => a.data.title.localeCompare(b.data.title)))
+        lines.push(`  - [${c.data.title}](${absUrl(areaUrl(c.id))}): ${c.data.cardBlurb}`);
+    }
+  }
   lines.push(
     '',
     '## Policies',

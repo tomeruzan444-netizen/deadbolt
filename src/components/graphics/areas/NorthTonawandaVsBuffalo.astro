@@ -1,0 +1,68 @@
+---
+/**
+ * North Tonawanda page infographic: grouped bar chart, North Tonawanda vs Buffalo.
+ * Median year built (header cards), share built 1939 or earlier, share owner-occupied.
+ * Data: U.S. Census Bureau ACS 2020-2024 5-year (B25035, B25034, B25003), via Census Reporter.
+ */
+const groups = [
+  { k: 'BUILT 1939 OR EARLIER', nt: 28.1, bf: 61.0 },
+  { k: 'OWNER-OCCUPIED', nt: 70.1, bf: 43.0 },
+];
+const base = 300, h = 190, bw = 76, gap = 12;
+const centers = [270, 540];
+const y = (v: number) => base - (v / 100) * h;
+---
+<svg class="ntb" viewBox="0 0 720 380" role="img" aria-labelledby="ntb-t ntb-d">
+  <title id="ntb-t">North Tonawanda and Buffalo housing compared</title>
+  <desc id="ntb-d">Grouped bar chart comparing North Tonawanda with Buffalo. Median year built: 1955 in North Tonawanda, before 1940 in Buffalo. Housing units built in 1939 or earlier: 28.1 percent in North Tonawanda against 61.0 percent in Buffalo. Occupied homes that are owner-occupied: 70.1 percent in North Tonawanda against 43.0 percent in Buffalo. Source: American Community Survey 2020-2024 5-year estimates.</desc>
+  <!-- median year cards -->
+  <rect class="card nt" x="110" y="16" width="250" height="56" rx="4" />
+  <rect class="card bf" x="380" y="16" width="250" height="56" rx="4" />
+  <text class="ck" x="126" y="38">MEDIAN YEAR BUILT</text>
+  <text class="cv" x="126" y="62">1955</text>
+  <text class="ck w" x="396" y="38">MEDIAN YEAR BUILT</text>
+  <text class="cv w" x="396" y="62">PRE-1940</text>
+  <!-- grid -->
+  {[0, 25, 50, 75, 100].map((v) => (
+    <g>
+      <line class={v === 0 ? 'axis' : 'grid'} x1="90" x2="690" y1={y(v)} y2={y(v)} />
+      <text class="tick" x="80" y={y(v) + 4} text-anchor="end">{`${v}%`}</text>
+    </g>
+  ))}
+  {groups.map((g, i) => {
+    const c = centers[i];
+    return (
+      <g>
+        <rect class="bar nt" x={c - gap / 2 - bw} y={y(g.nt)} width={bw} height={base - y(g.nt)} />
+        <rect class="bar bf" x={c + gap / 2} y={y(g.bf)} width={bw} height={base - y(g.bf)} />
+        <text class="val" x={c - gap / 2 - bw / 2} y={y(g.nt) - 8} text-anchor="middle">{`${g.nt.toFixed(1)}%`}</text>
+        <text class="val" x={c + gap / 2 + bw / 2} y={y(g.bf) - 8} text-anchor="middle">{`${g.bf.toFixed(1)}%`}</text>
+        <text class="gk" x={c} y={base + 24} text-anchor="middle">{g.k}</text>
+      </g>
+    );
+  })}
+  <rect class="bar nt" x="90" y="346" width="12" height="12" />
+  <text class="lg" x="108" y="356">NORTH TONAWANDA</text>
+  <rect class="bar bf" x="250" y="346" width="12" height="12" />
+  <text class="lg" x="268" y="356">BUFFALO</text>
+  <text class="src" x="690" y="356" text-anchor="end">ACS 2020-2024 5-YEAR ESTIMATES</text>
+</svg>
+
+<style>
+  .ntb { width: 100%; height: auto; font-family: var(--font-mono); }
+  .card.nt { fill: #f3e7cc; stroke: #7a5a1c; stroke-width: 1; }
+  .card.bf { fill: #14171c; }
+  .ck { fill: #7a5a1c; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+  .ck.w { fill: #c9a24a; }
+  .cv { fill: #14171c; font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+  .cv.w { fill: #fff; }
+  .grid { stroke: #e3ddd0; stroke-width: 1; }
+  .axis { stroke: #14171c; stroke-width: 1.2; }
+  .tick { fill: #5b6470; font-size: 11px; }
+  .bar.nt { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .bar.bf { fill: #14171c; }
+  .val { fill: currentColor; font-size: 13px; font-weight: 700; }
+  .gk { fill: #14171c; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+  .lg { fill: #14171c; font-size: 11px; letter-spacing: .05em; }
+  .src { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+</style>

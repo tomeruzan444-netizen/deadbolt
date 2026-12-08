@@ -10,7 +10,7 @@ intro: "Our deadbolt locksmith service areas span the United States, and we matc
 cardBlurb: "How nationwide coverage works, what local rules change from state to state, and how to request a visit in your area."
 toc: false
 published: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-08
 angle: "how nationwide coverage works in practice, and what changes by state"
 faqs:
   - q: "Do you serve my city?"
@@ -35,6 +35,7 @@ faqs:
     a: "Use the contact form with your address and a short description of the problem. If a phone number is shown on this site, calling is fastest for lockouts."
 ---
 import ServiceGrid from '../../components/ServiceGrid.astro';
+import AreaList from '../../components/AreaList.astro';
 
 ## How our deadbolt locksmith service areas work
 
@@ -73,9 +74,11 @@ Every service below is offered wherever we can reach you. Availability for after
 
 ## State and city pages
 
-As our deadbolt locksmith service areas grow, we add pages for individual states and cities. Each one will carry details that matter locally, such as licensing rules, the local code office and the door types common in that area. Until your area has its own page, the [full list of deadbolt services](/services/) and the [contact page](/contact/) cover everything.
+As our deadbolt locksmith service areas grow, we add pages for individual states and cities. Each one carries details that apply locally, such as licensing rules, the local code office and the door types common in that area.
 
-{/* TODO(business): when state/city pages are published, add a linked list of states here, e.g. <AreaList /> built from src/content/areas. */}
+New York came first: our [New York locksmith page](/locksmith-new-york/) explains why a locksmith needs a license in New York City but not in Buffalo, and links to every New York city we cover. Until your area has its own page, the services listed above and the [contact page](/contact/) cover everything.
+
+<AreaList />
 
 ## Requesting service in your area
 

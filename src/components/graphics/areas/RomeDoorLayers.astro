@@ -1,0 +1,55 @@
+---
+/**
+ * Rome page infographic: an exploded stack of a commercial door opening, from the frame
+ * up to the key system, with what we specify at each layer. No numeric data: the content
+ * follows the spec order described in src/content/areas/locksmith-rome.mdx.
+ * Each layer is a flat plate drawn in oblique projection; plates are offset vertically.
+ */
+const layers = [
+  { n: 1, name: 'FRAME', spec: 'plumb, anchored, strike reinforced' },
+  { n: 2, name: 'DOOR', spec: 'material, thickness, stile width' },
+  { n: 3, name: 'LOCK BODY', spec: 'cylindrical, mortise or rim' },
+  { n: 4, name: 'CYLINDER', spec: 'standard, interchangeable core, UL 437' },
+  { n: 5, name: 'KEY SYSTEM', spec: 'who holds keys, master, restricted' },
+];
+const px = 60, pw = 190, skew = 70, ph = 34, gap = 68, base = 330;
+const lx = 380;
+---
+<svg class="rml" viewBox="0 0 720 400" role="img" aria-labelledby="rml-t rml-d">
+  <title id="rml-t">The five layers of a commercial door opening, specified from the frame up</title>
+  <desc id="rml-d">An exploded stack of five plates, bottom to top. One, the frame: plumb, anchored and with a reinforced strike. Two, the door: its material, thickness and stile width. Three, the lock body: cylindrical, mortise or rim. Four, the cylinder: standard, interchangeable core, or a UL 437 listed high-security cylinder. Five, the key system: who holds keys, master keying and restricted keyways. An arrow shows the order of specification running from the frame upward.</desc>
+  {layers.map((l, i) => {
+    const y = base - i * gap;
+    const d = `M${px} ${y} L${px + pw} ${y} L${px + pw + skew} ${y - ph} L${px + skew} ${y - ph} Z`;
+    return (
+      <g>
+        <path class={i === 2 ? 'plate hot' : 'plate'} d={d} />
+        <path class="edge" d={`M${px} ${y} v8 h${pw} v-8 M${px + pw} ${y + 8} l${skew} ${-ph} v-8`} />
+        <circle class="num" cx={px + pw / 2 + skew / 2} cy={y - ph / 2} r="10" />
+        <text class="numt" x={px + pw / 2 + skew / 2} y={y - ph / 2 + 4} text-anchor="middle">{l.n}</text>
+        <path class="lead" d={`M${px + pw + skew / 2 + 8} ${y - ph / 2}H${lx - 10}`} />
+        <text class="lab" x={lx} y={y - ph / 2 - 2}>{l.name}</text>
+        <text class="sm" x={lx} y={y - ph / 2 + 15}>{l.spec}</text>
+      </g>
+    );
+  })}
+  <path class="arrow" d={`M28 ${base}V${base - 4 * gap - ph}`} />
+  <path class="arrowhead" d={`M22 ${base - 4 * gap - ph + 10}l6 -10l6 10z`} />
+  <text class="sm vert" x="0" y="0" transform={`translate(18 ${base - 70}) rotate(-90)`}>SPEC ORDER</text>
+  <text class="foot" x={lx} y="384">SPECIFY BOTTOM TO TOP</text>
+</svg>
+
+<style>
+  .rml { width: 100%; height: auto; font-family: var(--font-mono); }
+  .plate { fill: #fffdf8; stroke: #14171c; stroke-width: 1.3; }
+  .plate.hot { fill: #efe2c6; stroke: #7a5a1c; }
+  .edge { fill: none; stroke: #8c949f; stroke-width: 1; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 11px; font-weight: 700; }
+  .lead { fill: none; stroke: #b8862b; stroke-width: 1; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .sm { fill: #5b6470; font-size: 11.5px; letter-spacing: .03em; }
+  .arrow { fill: none; stroke: #b8862b; stroke-width: 1.4; }
+  .arrowhead { fill: #b8862b; }
+  .foot { fill: #7a5a1c; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; }
+</style>

@@ -1,0 +1,74 @@
+---
+/**
+ * Schenectady page infographic: decision tree for the lock step at a tenant change.
+ * Schenectady requires a new Rental Certificate at every tenant change, and the inspection
+ * checklist asks for doors "operational with locks". Historic district branch reflects the
+ * Historic Resource Commission's staff approval of "replacement in kind".
+ * Sources in src/content/areas/locksmith-schenectady.mdx.
+ */
+type N = { cx: number; y: number; w: number; a: string; b?: string; kind: 'start' | 'q' | 'leaf' };
+const nodes: Record<string, N> = {
+  start: { cx: 360, y: 14, w: 300, a: 'TENANT MOVES OUT', b: 'new rental certificate needed', kind: 'start' },
+  q1: { cx: 360, y: 96, w: 330, a: 'BOLT THROWS FULLY, NO FORCE?', kind: 'q' },
+  keys: { cx: 150, y: 186, w: 220, a: 'ALL KEYS RETURNED?', kind: 'q' },
+  worn: { cx: 520, y: 186, w: 260, a: 'LOCK BODY OR CYLINDER WORN?', kind: 'q' },
+  rekey: { cx: 150, y: 290, w: 220, a: 'REKEY', b: 'copies never come back', kind: 'leaf' },
+  repair: { cx: 370, y: 290, w: 150, a: 'REPAIR', b: 'then rekey', kind: 'leaf' },
+  hist: { cx: 590, y: 290, w: 230, a: 'HISTORIC DISTRICT DOOR?', kind: 'q' },
+  inkind: { cx: 490, y: 380, w: 150, a: 'REPLACE IN KIND', b: 'HRC staff can approve', kind: 'leaf' },
+  replace: { cx: 640, y: 380, w: 130, a: 'REPLACE', b: 'measure first', kind: 'leaf' },
+};
+const h = (n: N) => (n.b ? 46 : 32);
+const edges: [string, string, string][] = [
+  ['start', 'q1', ''], ['q1', 'keys', 'YES'], ['q1', 'worn', 'NO'],
+  ['keys', 'rekey', 'YES'], ['keys', 'rekey', 'NO'],
+  ['worn', 'repair', 'NO'], ['worn', 'hist', 'YES'],
+  ['hist', 'inkind', 'YES'], ['hist', 'replace', 'NO'],
+];
+const path = ([f, t]: [string, string, string], i: number) => {
+  const a = nodes[f], b = nodes[t];
+  const fx = f === 'keys' ? a.cx + (i === 3 ? -50 : 50) : a.cx;
+  const tx = f === 'keys' ? b.cx + (i === 3 ? -50 : 50) : b.cx;
+  return { d: `M${fx} ${a.y + h(a)}L${tx} ${b.y - 6}`, mx: (fx + tx) / 2, my: (a.y + h(a) + b.y) / 2 };
+};
+---
+<svg class="sct" viewBox="0 0 720 470" role="img" aria-labelledby="sct-t sct-d">
+  <title id="sct-t">The lock step at a Schenectady tenant change</title>
+  <desc id="sct-d">Decision tree. A tenant moves out, so a new rental certificate is needed. First question: does the bolt throw fully without force? If yes, ask whether all keys were returned; either answer leads to rekeying, because copies never come back. If no, ask whether the lock body or cylinder is worn. If not worn, repair it, then rekey. If worn, ask whether the door is in a historic district: if yes, replace in kind, which Historic Resource Commission staff can approve; if no, replace the lock after measuring the door.</desc>
+  <defs>
+    <marker id="sct-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b8862b" />
+    </marker>
+  </defs>
+  {edges.map((e, i) => {
+    const p = path(e, i);
+    return (
+      <g>
+        <path class="edge" d={p.d} marker-end="url(#sct-ar)" />
+        {e[2] && <text class="el" x={p.mx + (e[0] === 'keys' ? (i === 3 ? -40 : 14) : 8)} y={p.my}>{e[2]}</text>}
+      </g>
+    );
+  })}
+  {Object.values(nodes).map((n) => (
+    <g>
+      <rect class={`nd ${n.kind}`} x={n.cx - n.w / 2} y={n.y} width={n.w} height={h(n)} rx={n.kind === 'q' ? 16 : 4} />
+      <text class={`na ${n.kind}`} x={n.cx} y={n.y + 20} text-anchor="middle">{n.a}</text>
+      {n.b && <text class={`nb ${n.kind}`} x={n.cx} y={n.y + 37} text-anchor="middle">{n.b}</text>}
+    </g>
+  ))}
+  <text class="foot" x="20" y="456">CHECKLIST: WINDOWS AND DOORS OPERATIONAL WITH LOCKS</text>
+</svg>
+
+<style>
+  .sct { width: 100%; height: auto; font-family: var(--font-mono); }
+  .edge { fill: none; stroke: #b8862b; stroke-width: 1.2; }
+  .el { fill: #7a5a1c; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+  .nd.start { fill: #14171c; }
+  .nd.q { fill: #fffdf8; stroke: #14171c; stroke-width: 1.2; }
+  .nd.leaf { fill: var(--brass-soft, #f3e7cc); stroke: #7a5a1c; stroke-width: 1.1; }
+  .na { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; fill: currentColor; }
+  .na.start { fill: #fff; }
+  .nb { font-size: 11px; fill: #5b6470; }
+  .nb.start { fill: #c9a24a; }
+  .foot { fill: #14171c; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; }
+</style>

@@ -1,0 +1,94 @@
+---
+/**
+ * Niagara Falls page infographic: circular loop of a keypad-deadbolt guest turnover
+ * (booking, code issued, stay, code expires, audit log, next guest), with the city's
+ * short-term rental permit/license facts (Zoning 1328.13, STR FAQ) and Chapter 1142 around it.
+ * The ordinance sets no lock rule; the loop is our recommended practice, not a city requirement.
+ */
+const cx = 235, cy = 215, r = 110;
+const steps = [
+  { t: 'BOOKING', n: 'DATES CONFIRMED' },
+  { t: 'CODE ISSUED', n: 'LIVE AT CHECK-IN' },
+  { t: 'GUEST STAY', n: 'OWNER CODE KEPT' },
+  { t: 'CODE EXPIRES', n: 'AT CHECKOUT' },
+  { t: 'AUDIT LOG', n: 'WHO, AND WHEN' },
+  { t: 'NEXT GUEST', n: 'FRESH CODE' },
+];
+const rad = (d: number) => (d * Math.PI) / 180;
+const pts = steps.map((s, i) => {
+  const a = -90 + i * 60;
+  return { ...s, a, x: cx + r * Math.cos(rad(a)), y: cy + r * Math.sin(rad(a)) };
+});
+const arrows = steps.map((_, i) => {
+  const a = rad(-60 + i * 60);
+  const px = cx + r * Math.cos(a), py = cy + r * Math.sin(a);
+  const dx = -Math.sin(a), dy = Math.cos(a);
+  const nx = Math.cos(a), ny = Math.sin(a);
+  const tip = [px + dx * 7, py + dy * 7];
+  const b1 = [px - dx * 5 + nx * 5, py - dy * 5 + ny * 5];
+  const b2 = [px - dx * 5 - nx * 5, py - dy * 5 - ny * 5];
+  return `M${tip[0].toFixed(1)} ${tip[1].toFixed(1)}L${b1[0].toFixed(1)} ${b1[1].toFixed(1)}L${b2[0].toFixed(1)} ${b2[1].toFixed(1)}Z`;
+});
+const label = (p: (typeof pts)[number]) => {
+  if (p.a === -90) return { x: p.x, y1: p.y - 34, y2: p.y - 18, anchor: 'middle' };
+  if (p.a === 90) return { x: p.x, y1: p.y + 26, y2: p.y + 42, anchor: 'middle' };
+  const right = Math.cos(rad(p.a)) > 0;
+  return { x: right ? p.x + 16 : p.x - 16, y1: p.y - 2, y2: p.y + 14, anchor: right ? 'start' : 'end' };
+};
+const rules = [
+  { t: 'PERMIT: ZONING BOARD (1328.13)', b: false },
+  { t: 'THEN: ANNUAL OPERATOR LICENSE', b: false },
+  { t: '$250 SINGLE / $400 TWO-UNIT', b: false },
+  { t: 'DESIGNATED AREA ONLY', b: false },
+  { t: 'NEVER IN 3+ UNIT BUILDINGS', b: false },
+  { t: 'FIRE SAFETY NOTICE ON BEDROOMS', b: false },
+  { t: 'A LOCAL CONTACT FOR EACH GUEST', b: false },
+  { t: 'NO LOCK RULE IN THE ORDINANCE', b: true },
+];
+const px0 = 488;
+---
+<svg class="nfl" viewBox="0 0 720 420" role="img" aria-labelledby="nfl-t nfl-d">
+  <title id="nfl-t">Keypad deadbolt guest turnover loop and Niagara Falls short-term rental rules</title>
+  <desc id="nfl-d">A circular loop of six steps for a short-term rental keypad deadbolt: booking with dates confirmed, a guest code issued that starts at check-in, the guest stay with the owner's code kept, the code expiring at checkout, an audit log check of who entered and when, and the next guest getting a new code. Beside the loop, the City of Niagara Falls rules: a Zoning Board of Appeals special permit under section 1328.13, then an annual operator license; fees of 250 dollars for a single-family house or 400 dollars for a two-unit house; designated area only; never in buildings with three or more units; a Fire Safety Notice on bedroom doors; a Local Contact for each guest. The ordinance sets no rule about locks. Footnote: long-term rentals register yearly under Chapter 1142, 95 dollars for the first certificate.</desc>
+  <circle class="ring" cx={cx} cy={cy} r={r} />
+  {arrows.map((d) => <path class="arw" d={d} />)}
+  <text class="ctr" x={cx} y={cy - 4} text-anchor="middle">ONE CODE</text>
+  <text class="ctr" x={cx} y={cy + 16} text-anchor="middle">PER STAY</text>
+  {pts.map((p, i) => {
+    const l = label(p);
+    return (
+      <g>
+        <circle class={i === 0 ? 'node b' : 'node'} cx={p.x} cy={p.y} r="9" />
+        <text class="lab" x={l.x} y={l.y1} text-anchor={l.anchor}>{p.t}</text>
+        <text class="sm" x={l.x} y={l.y2} text-anchor={l.anchor}>{p.n}</text>
+      </g>
+    );
+  })}
+  <rect class="panel" x={px0 - 14} y="44" width="246" height="300" rx="4" />
+  <text class="ph" x={px0} y="72">CITY RULES, STAYS UNDER 30 DAYS</text>
+  {rules.map((ru, i) => (
+    <g>
+      <circle class={ru.b ? 'dot b' : 'dot'} cx={px0 + 3} cy={102 + i * 30} r="3" />
+      <text class={ru.b ? 'rule b' : 'rule'} x={px0 + 14} y={106 + i * 30}>{ru.t}</text>
+    </g>
+  ))}
+  <text class="foot" x="20" y="400">LONG-TERM RENTALS: YEARLY REGISTRATION UNDER CHAPTER 1142, $95 FIRST CERTIFICATE (1-3 UNITS)</text>
+</svg>
+
+<style>
+  .nfl { width: 100%; height: auto; font-family: var(--font-mono); }
+  .ring { fill: none; stroke: #14171c; stroke-width: 1.5; }
+  .arw { fill: #14171c; }
+  .node { fill: #fffdf8; stroke: #14171c; stroke-width: 1.5; }
+  .node.b { fill: #c9a24a; stroke: #7a5a1c; }
+  .ctr { fill: #7a5a1c; font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: .06em; }
+  .lab { fill: currentColor; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .03em; }
+  .panel { fill: #f3e7cc; stroke: #7a5a1c; stroke-width: 1; }
+  .ph { fill: #14171c; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+  .rule { fill: #14171c; font-size: 11px; letter-spacing: .02em; }
+  .rule.b { fill: #7a5a1c; font-weight: 700; }
+  .dot { fill: #5b6470; }
+  .dot.b { fill: #b8862b; }
+  .foot { fill: #5b6470; font-size: 11px; letter-spacing: .03em; }
+</style>

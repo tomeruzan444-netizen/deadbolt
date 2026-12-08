@@ -1,0 +1,65 @@
+---
+/**
+ * Mount Vernon page infographic: horizontal process strip from move-out to move-in for a rental unit,
+ * with the City Code sections pinned to the steps they touch.
+ * Code facts from mountvernonny.gov (Vacant Apartment Inspection, Multi-Dwelling Inspection pages);
+ * sources listed in src/content/areas/locksmith-mount-vernon.mdx.
+ */
+const steps = [
+  { n: 1, t: ['KEYS', 'COLLECTED'], s: 'count them' },
+  { n: 2, t: ['REKEY', 'CYLINDERS'], s: 'old keys dead' },
+  { n: 3, t: ['LOCK + DOOR', 'CHECK'], s: 'bolt + strike' },
+  { n: 4, t: ['VACANCY', 'INSPECTION'], s: 'city inspector' },
+  { n: 5, t: ['NEW TENANT', 'KEYS'], s: 'log who has them' },
+];
+const x0 = 14, bw = 126, gap = 13, top = 40, bh = 92;
+const sx = (i: number) => x0 + i * (bw + gap);
+---
+<svg class="mvt" viewBox="0 0 720 290" role="img" aria-labelledby="mvt-t mvt-d">
+  <title id="mvt-t">Move-out to move-in for a Mount Vernon rental unit, with the City Code sections that apply</title>
+  <desc id="mvt-d">Five steps in a row. One, collect the outgoing tenant's keys and count them. Two, rekey the cylinders so old keys stop working. Three, check the lock and door: bolt throw, strike and latch. Four, the vacancy inspection that City Code section 149-42 requires before a unit is rented again: 125 dollars per apartment, results valid 30 days, covering smoke and carbon monoxide alarms and windows among other items. Five, hand the new tenant their keys and record who has them. Below, a note for buildings with three or more units: fire safety and property maintenance inspections at least once every 36 months under section 102-11A(3), and common areas inspected every year under section 267-53.</desc>
+  <line class="flow" x1={x0} x2={sx(4) + bw} y1={top + bh / 2} y2={top + bh / 2} />
+  {steps.map((st, i) => (
+    <g>
+      <rect class={st.n === 4 ? 'box city' : 'box'} x={sx(i)} y={top} width={bw} height={bh} rx="4" />
+      <circle class="num" cx={sx(i) + 18} cy={top + 18} r="10" />
+      <text class="numt" x={sx(i) + 18} y={top + 22} text-anchor="middle">{st.n}</text>
+      <text class={st.n === 4 ? 'tt inv' : 'tt'} x={sx(i) + 12} y={top + 50}>{st.t[0]}</text>
+      <text class={st.n === 4 ? 'tt inv' : 'tt'} x={sx(i) + 12} y={top + 66}>{st.t[1]}</text>
+      <text class={st.n === 4 ? 'ts inv' : 'ts'} x={sx(i) + 12} y={top + 83}>{st.s}</text>
+      {i < 4 && <path class="arr" d={`M${sx(i) + bw + 2} ${top + bh / 2 - 5}l7 5l-7 5z`} />}
+    </g>
+  ))}
+  <!-- pin: 149-42 on step 4 -->
+  <path class="pin" d={`M${sx(3) + bw / 2} ${top + bh}v22`} />
+  <rect class="tag" x={sx(3) - 30} y={top + bh + 22} width={bw + 60} height="62" rx="3" />
+  <text class="tg" x={sx(3) - 20} y={top + bh + 42}>CODE 149-42</text>
+  <text class="tn" x={sx(3) - 20} y={top + bh + 58}>before re-renting; $125</text>
+  <text class="tn" x={sx(3) - 20} y={top + bh + 74}>result valid 30 days</text>
+  <!-- pin: building-level rules on step 3 -->
+  <path class="pin" d={`M${sx(2) + bw / 2} ${top + bh}v22`} />
+  <rect class="tag" x={x0} y={top + bh + 22} width={sx(3) - 40 - x0} height="62" rx="3" />
+  <text class="tg" x={x0 + 10} y={top + bh + 42}>3+ UNITS: 102-11A(3)</text>
+  <text class="tn" x={x0 + 10} y={top + bh + 58}>fire + maintenance inspection, 36 months</text>
+  <text class="tn" x={x0 + 10} y={top + bh + 74}>267-53: common areas every year</text>
+  <text class="foot" x={x0} y="274">CITY OF MOUNT VERNON CODE · LOCK STEPS 1-3 AND 5 ARE THE OWNER'S CALL</text>
+</svg>
+
+<style>
+  .mvt { width: 100%; height: auto; font-family: var(--font-mono); }
+  .flow { stroke: #cfc8b8; stroke-width: 1; }
+  .box { fill: #fffdf8; stroke: #14171c; stroke-width: 1.2; }
+  .box.city { fill: #14171c; }
+  .num { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .numt { fill: #14171c; font-size: 11px; font-weight: 700; }
+  .tt { fill: #14171c; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; }
+  .ts { fill: #5b6470; font-size: 11px; }
+  .inv { fill: #fff; }
+  .ts.inv { fill: #c9a24a; }
+  .arr { fill: #b8862b; }
+  .pin { stroke: #b8862b; stroke-width: 1.2; }
+  .tag { fill: #f3e7cc; stroke: #7a5a1c; stroke-width: 1; }
+  .tg { fill: #7a5a1c; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+  .tn { fill: #14171c; font-size: 11px; }
+  .foot { fill: #5b6470; font-size: 11px; letter-spacing: .05em; }
+</style>

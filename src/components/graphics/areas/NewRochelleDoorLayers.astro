@@ -1,0 +1,56 @@
+---
+/**
+ * New Rochelle page infographic: concentric security layers of a front door, outermost first
+ * (door slab, frame and strike, bolt, cylinder, key control), each with what we check.
+ * Explains the page's point: a better lock in the middle does not fix a weak outer ring.
+ */
+const cx = 190, cy = 196;
+const rings = [
+  { n: 1, r: 176, label: 'DOOR SLAB', check: 'solid core or steel skin, not hollow', cls: 'r1' },
+  { n: 2, r: 141, label: 'FRAME + STRIKE', check: 'box strike, 3 in screws into the stud', cls: 'r2' },
+  { n: 3, r: 106, label: 'BOLT', check: 'full 1 in throw into a deep pocket', cls: 'r3' },
+  { n: 4, r: 71, label: 'CYLINDER', check: 'BHMA grade, pick + drill resistance', cls: 'r4' },
+  { n: 5, r: 36, label: 'KEY CONTROL', check: 'rekey on move-in, know every copy', cls: 'r5' },
+];
+const lx = 430;
+---
+<svg class="nrl" viewBox="0 0 720 400" role="img" aria-labelledby="nrl-t nrl-d">
+  <title id="nrl-t">Five layers of a front door's resistance to entry, from the slab inward</title>
+  <desc id="nrl-d">Five concentric rings. The outer ring is the door slab: check that it is solid core or steel-skinned, not hollow. Next, the frame and strike: a box strike held by 3 inch screws reaching the stud. Next, the bolt: a full 1 inch throw into a pocket deep enough to take it. Next, the cylinder: its BHMA grade and resistance to picking and drilling. At the center, key control: rekey when you move in and know where every copy is. An attacker meets the outer rings first, so a better cylinder does not make up for a weak slab or frame.</desc>
+  {rings.map((g) => (
+    <circle class={`ring ${g.cls}`} cx={cx} cy={cy} r={g.r} />
+  ))}
+  {rings.map((g) => (
+    <g>
+      <circle class="num" cx={cx} cy={cy - g.r + 17} r="10" />
+      <text class="numt" x={cx} y={cy - g.r + 21} text-anchor="middle">{g.n}</text>
+    </g>
+  ))}
+  {rings.map((g, i) => {
+    const y = 64 + i * 62;
+    return (
+      <g>
+        <path class="lead" d={`M${cx + 12} ${cy - g.r + 17}L${lx - 30} ${y - 4}H${lx - 12}`} />
+        <text class="lab" x={lx} y={y}>{`${g.n}  ${g.label}`}</text>
+        <text class="sm" x={lx} y={y + 18}>{g.check}</text>
+      </g>
+    );
+  })}
+  <text class="foot" x={lx} y="384">ATTACK STARTS AT RING 1</text>
+</svg>
+
+<style>
+  .nrl { width: 100%; height: auto; font-family: var(--font-mono); }
+  .ring { stroke: #7a5a1c; stroke-width: 1.1; }
+  .r1 { fill: #f3e7cc; }
+  .r2 { fill: #ead7aa; }
+  .r3 { fill: #ddc183; }
+  .r4 { fill: #c9a24a; }
+  .r5 { fill: #14171c; stroke: #14171c; }
+  .num { fill: #fffdf8; stroke: #14171c; stroke-width: 1; }
+  .numt { fill: #14171c; font-size: 11px; font-weight: 700; }
+  .lead { fill: none; stroke: #b8862b; stroke-width: 1; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .03em; }
+  .foot { fill: #7a5a1c; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+</style>

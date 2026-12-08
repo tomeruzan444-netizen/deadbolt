@@ -1,0 +1,72 @@
+---
+/**
+ * Troy page infographic: a door in a frame that has racked out of square. Shows the
+ * tapering gap on the latch side, the bolt landing on the strike lip instead of the
+ * hole, and the three adjustment points (hinge screws, strike position, pocket depth).
+ * Qualitative only: angles are exaggerated for clarity and no measurements are implied.
+ * Housing figure from ACS 2020-2024 (see src/content/areas/locksmith-troy.mdx).
+ */
+const items = [
+  { n: 1, ax: 152, ay: 74, y: 66, label: 'TOP HINGE SCREWS', note: 'long screws into framing lift the door' },
+  { n: 2, ax: 336, ay: 182, y: 150, label: 'STRIKE POSITION', note: 'move the plate to meet the bolt' },
+  { n: 3, ax: 340, ay: 196, y: 234, label: 'POCKET DEPTH', note: 'clear it for the full throw' },
+];
+const lx = 430;
+---
+<svg class="trf" viewBox="0 0 720 400" role="img" aria-labelledby="trf-t trf-d">
+  <title id="trf-t">A racked door frame and the three places to adjust it</title>
+  <desc id="trf-d">Front view of a door in a frame that has gone out of square, with the angle exaggerated. The head of the frame slopes and the door has dropped on its hinges, so the gap between the door and the latch-side jamb is wider at the top and tighter at the bottom. The deadbolt now lands on the lip of the strike plate instead of entering the hole. Three numbered adjustment points: one, the top hinge screws, where long screws into the framing lift the door back; two, the strike position, moved to meet the bolt; three, the pocket depth behind the strike, cleared so the bolt reaches its full throw.</desc>
+  <!-- frame: hinge jamb plumb, head and latch jamb racked -->
+  <path class="frame" d="M140 340V24L346 36L338 340" />
+  <!-- door, sagging toward the latch side -->
+  <path class="door" d="M150 340V34L318 52L322 340Z" />
+  <!-- hinges -->
+  <rect class="hinge" x="146" y="64" width="10" height="20" />
+  <rect class="hinge" x="146" y="180" width="10" height="20" />
+  <rect class="hinge" x="146" y="296" width="10" height="20" />
+  <!-- strike plate on latch jamb and pocket -->
+  <rect class="strike" x="332" y="170" width="8" height="26" />
+  <rect class="pocket" x="340" y="176" width="10" height="14" />
+  <!-- bolt landing low, on the strike lip -->
+  <rect class="bolt" x="310" y="190" width="26" height="9" />
+  <path class="hit" d="M330 202l8 8M338 202l-8 8" />
+  <!-- gap taper -->
+  <path class="dim" d="M320 60H344M324 320H338" />
+  <text class="sm" x="196" y="20">GAP WIDER AT TOP</text>
+  <path class="lead2" d="M300 22L332 56" />
+  <text class="sm" x="180" y="366">GAP TIGHTER AT BOTTOM</text>
+  <path class="lead2" d="M320 356L330 326" />
+  <text class="sm" x="40" y="200">HINGE</text>
+  <text class="sm" x="40" y="214">JAMB</text>
+  {items.map((it) => (
+    <g>
+      <path class="lead" d={`M${it.ax + 4} ${it.ay}L${lx - 28} ${it.y}H${lx - 10}`} />
+      <circle class="num" cx={lx - 10} cy={it.y} r="10" />
+      <text class="numt" x={lx - 10} y={it.y + 4} text-anchor="middle">{it.n}</text>
+      <text class="lab" x={lx + 8} y={it.y + 1}>{it.label}</text>
+      <text class="sm" x={lx + 8} y={it.y + 18}>{it.note}</text>
+    </g>
+  ))}
+  <text class="lab warn" x={lx + 8} y="300">BOLT HITS THE STRIKE LIP</text>
+  <text class="sm" x={lx + 8} y="318">fix in order: 1, then 2, then 3</text>
+  <text class="foot" x="20" y="394">TROY: ABOUT 55.3% OF HOMES BUILT 1939 OR EARLIER</text>
+</svg>
+
+<style>
+  .trf { width: 100%; height: auto; font-family: var(--font-mono); }
+  .frame { fill: none; stroke: #7a5a1c; stroke-width: 6; stroke-linejoin: miter; opacity: .55; }
+  .door { fill: #fffdf8; stroke: #14171c; stroke-width: 1.4; }
+  .hinge { fill: #4a525e; stroke: #14171c; stroke-width: 1; }
+  .strike { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .pocket { fill: #14171c; opacity: .75; }
+  .bolt { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .hit { stroke: #a3361f; stroke-width: 2; }
+  .dim { stroke: #8c949f; stroke-width: 1; }
+  .lead, .lead2 { fill: none; stroke: #b8862b; stroke-width: 1; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 11px; font-weight: 700; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .lab.warn { fill: #a3361f; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .foot { fill: #14171c; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; }
+</style>

@@ -1,0 +1,98 @@
+---
+/**
+ * Long Beach page infographic: side elevation of the same house before and after it is raised
+ * above FEMA Base Flood Elevation (BFE). Before: entry door near grade, below the BFE line.
+ * After: house on a raised foundation, floor above BFE, entry reached by new stairs and a landing.
+ * Numbered callouts on the door, frame and deadbolt. Schematic, not to scale: no heights are shown
+ * because none are sourced. Facts: Long Beach Comprehensive Plan (2023), longbeachny.gov/flood.
+ */
+const notes = [
+  { n: 1, x: 20, label: 'DOOR', note: 'reused or new, at new height' },
+  { n: 2, x: 252, label: 'FRAME', note: 're-set frame moves strike' },
+  { n: 3, x: 474, label: 'DEADBOLT', note: 'check flood-soaked parts' },
+];
+---
+<svg class="lbre" viewBox="0 0 720 420" role="img" aria-labelledby="lbre-t lbre-d">
+  <title id="lbre-t">A Long Beach entry door before and after the house is raised above Base Flood Elevation</title>
+  <desc id="lbre-d">Two side views of the same house. Before: the front door sits a step above the ground and below the dashed Base Flood Elevation line; in October 2012 Sandy flooded the city from the ocean and the bay. After: the house rests on a raised foundation with its floor above the Base Flood Elevation line, and the front door is reached by new stairs and a landing. Callout one, the door, reused or replaced at its new height. Callout two, the frame, re-set and re-shimmed during the lift, which can move the strike plate out of line with the bolt. Callout three, the deadbolt, whose cylinder and bolt need checking if they sat in floodwater. About 1,200 Long Beach housing units had to be raised after Sandy.</desc>
+
+  <text class="ttl" x="24" y="26">BEFORE: ENTRY NEAR GRADE</text>
+  <text class="ttl" x="384" y="26">AFTER: FLOOR ABOVE BFE</text>
+  <line class="div" x1="360" x2="360" y1="40" y2="320" />
+
+  <!-- before -->
+  <path class="water" d="M20 262 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" />
+  <polygon class="roof" points="70,170 180,112 290,170" />
+  <rect class="house" x="80" y="170" width="200" height="124" />
+  <rect class="found" x="80" y="294" width="200" height="6" />
+  <rect class="frame" x="155" y="218" width="44" height="76" />
+  <rect class="door" x="159" y="222" width="36" height="72" />
+  <circle class="bolt" cx="189" cy="252" r="3.5" />
+  <rect class="step" x="148" y="294" width="58" height="6" />
+  <text class="sm" x="24" y="318">SANDY, OCT 29, 2012: OCEAN + BAY</text>
+
+  <!-- after -->
+  <polygon class="roof" points="460,100 570,50 680,100" />
+  <rect class="house" x="470" y="100" width="200" height="114" />
+  <rect class="found tall" x="470" y="214" width="200" height="86" />
+  <rect class="frame" x="476" y="138" width="44" height="76" />
+  <rect class="door" x="480" y="142" width="36" height="72" />
+  <circle class="bolt" cx="510" cy="174" r="3.5" />
+  <path class="stairs" d="M392 300 v-14 h8 v-14 h8 v-14 h8 v-14 h8 v-14 h8 v-16 h10" />
+  <rect class="landing" x="440" y="212" width="32" height="5" />
+  <text class="sm" x="384" y="318">NEW STAIRS + LANDING</text>
+
+  <!-- callouts on the raised door -->
+  <path class="lead" d="M498 142 V122" />
+  <circle class="num" cx="498" cy="114" r="9" />
+  <text class="numt" x="498" y="118" text-anchor="middle">1</text>
+  <path class="lead" d="M520 154 H536" />
+  <circle class="num" cx="545" cy="154" r="9" />
+  <text class="numt" x="545" y="158" text-anchor="middle">2</text>
+  <path class="lead" d="M514 176 L536 186" />
+  <circle class="num" cx="545" cy="188" r="9" />
+  <text class="numt" x="545" y="192" text-anchor="middle">3</text>
+
+  <!-- BFE line across both panels -->
+  <line class="bfe" x1="20" x2="700" y1="232" y2="232" />
+  <text class="bfet" x="24" y="226">BFE</text>
+  <line class="ground" x1="20" x2="340" y1="300" y2="300" />
+  <line class="ground" x1="380" x2="700" y1="300" y2="300" />
+
+  <line class="rule" x1="10" x2="710" y1="336" y2="336" />
+  {notes.map((it) => (
+    <g>
+      <circle class="num" cx={it.x + 10} cy="362" r="10" />
+      <text class="numt" x={it.x + 10} y="366" text-anchor="middle">{it.n}</text>
+      <text class="lab" x={it.x + 28} y="367">{it.label}</text>
+      <text class="sm" x={it.x + 28} y="385">{it.note}</text>
+    </g>
+  ))}
+  <text class="foot" x="10" y="412">SCHEMATIC. ABOUT 1,200 LONG BEACH UNITS HAD TO BE RAISED AFTER SANDY</text>
+</svg>
+
+<style>
+  .lbre { width: 100%; height: auto; font-family: var(--font-mono); }
+  .house { fill: #fffdf8; stroke: #14171c; stroke-width: 1.3; }
+  .roof { fill: #efe2c6; stroke: #7a5a1c; stroke-width: 1.1; }
+  .found { fill: #d9d4c8; stroke: #8c949f; stroke-width: 1; }
+  .found.tall { fill: #e8e3d7; }
+  .frame { fill: #efe2c6; stroke: #7a5a1c; stroke-width: 1; }
+  .door { fill: #fffdf8; stroke: #14171c; stroke-width: 1.2; }
+  .bolt { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .step, .landing { fill: #8c949f; }
+  .stairs { fill: none; stroke: #14171c; stroke-width: 1.3; }
+  .water { fill: none; stroke: #6b8fb3; stroke-width: 1.5; }
+  .bfe { stroke: #b8862b; stroke-width: 1.2; stroke-dasharray: 6 4; }
+  .bfet { fill: #7a5a1c; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  .ground { stroke: #14171c; stroke-width: 1.4; }
+  .div { stroke: #cfc8b8; stroke-width: 1; stroke-dasharray: 3 3; }
+  .rule { stroke: #cfc8b8; stroke-width: 1; }
+  .lead { fill: none; stroke: #b8862b; stroke-width: 1; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 11px; font-weight: 700; }
+  .ttl { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .foot { fill: #14171c; font-size: 11.5px; letter-spacing: .06em; font-weight: 700; }
+</style>

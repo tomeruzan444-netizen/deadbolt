@@ -7,33 +7,45 @@
  */
 import { getCollection, render } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
-import { serviceCrumbs, serviceUrl, guideCrumbs, guideUrl } from '../lib/urls';
+import { serviceCrumbs, serviceUrl, guideCrumbs, guideUrl, areaCrumbs, areaUrl } from '../lib/urls';
 import { service, article } from '../lib/schema';
+import { builtAreas, areaNoindex, type Area } from '../lib/areas';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
   const guides = await getCollection('guides');
+  const areas = await builtAreas();
   return [
     ...services.map((entry) => ({ params: { slug: entry.id }, props: { entry, kind: 'service' as const } })),
     ...guides.map((entry) => ({ params: { slug: entry.id }, props: { entry, kind: 'guide' as const } })),
+    ...areas.map((entry) => ({ params: { slug: entry.id }, props: { entry, kind: 'area' as const, parent: areas.find((s) => s.id === entry.data.state) } })),
   ];
 }
 
-const { entry, kind } = Astro.props;
+const { entry, kind, parent } = Astro.props as { entry: any; kind: 'service' | 'guide' | 'area'; parent?: Area };
 const d = entry.data;
 const { Content, headings } = await render(entry);
 const isGuide = kind === 'guide';
-const crumbs = isGuide ? guideCrumbs(d.title, entry.id) : serviceCrumbs(d.title, entry.id);
+const isArea = kind === 'area';
+const areaServed = isArea
+  ? d.kind === 'state'
+    ? { '@type': 'State', name: d.place.stateName }
+    : { '@type': 'City', name: `${d.place.name}, ${d.place.stateCode}`, containedInPlace: { '@type': 'State', name: d.place.stateName } }
+  : undefined;
+const crumbs = isArea
+  ? areaCrumbs(d.title, entry.id, parent ? { title: parent.data.title, slug: parent.id } : undefined)
+  : isGuide ? guideCrumbs(d.title, entry.id) : serviceCrumbs(d.title, entry.id);
 const schema = isGuide
   ? [article({ url: guideUrl(entry.id), headline: d.h1, description: d.metaDescription, published: d.published, modified: d.updated })]
-  : [service({ url: serviceUrl(entry.id), name: d.title, description: d.metaDescription })];
+  : [service({ url: isArea ? areaUrl(entry.id) : serviceUrl(entry.id), name: isArea ? d.h1 : d.title, description: d.metaDescription, areaServed })];
+const eyebrow = isArea ? (d.kind === 'state' ? `${d.place.stateName} service area` : `${d.place.name}, ${d.place.stateCode}`) : isGuide ? 'Deadbolt guide' : 'Deadbolt service';
 ---
 <PageLayout
   title={d.metaTitle}
   description={d.metaDescription}
   crumbs={crumbs}
   h1={d.h1}
-  eyebrow={isGuide ? 'Deadbolt guide' : 'Deadbolt service'}
+  eyebrow={eyebrow}
   intro={d.intro}
   keyFacts={d.keyFacts}
   updated={d.updated}
@@ -44,7 +56,8 @@ const schema = isGuide
   faqs={d.faqs}
   sources={isGuide ? d.sources : undefined}
   showSources={isGuide}
-  relatedKey={entry.id}
+  relatedKey={isArea ? (d.relatedKey ?? 'area-page') : entry.id}
+  noindex={isArea ? areaNoindex(entry) : false}
   ogType={isGuide ? 'article' : undefined}
   schema={schema}
 >

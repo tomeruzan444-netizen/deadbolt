@@ -10,7 +10,7 @@ import YAML from 'yaml';
 
 const args = process.argv.slice(2);
 const CONTENT = 'src/content';
-const allFiles = ['services', 'guides', 'pages']
+const allFiles = ['services', 'guides', 'pages', 'areas']
   .flatMap((d) => (fs.existsSync(path.join(CONTENT, d)) ? fs.readdirSync(path.join(CONTENT, d), { recursive: true }).map((f) => path.join(CONTENT, d, String(f))) : []))
   .filter((f) => f.endsWith('.mdx')).map((f) => path.normalize(f));
 const files = args.includes('--all') ? allFiles : args.map((f) => path.normalize(f));
@@ -55,7 +55,7 @@ for (const file of files) {
   const h2 = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   const links = new Set([...text.matchAll(/\]\((\/[^)#\s]*)/g), ...text.matchAll(/href=["'](\/[^"'#]*)/g)].map((m) => m[1]));
   const seg = path.normalize(file).split(path.sep);
-  const kind = seg.includes('services') ? 'service' : seg.includes('guides') ? 'guide' : 'page';
+  const kind = seg.includes('services') ? 'service' : seg.includes('guides') ? 'guide' : seg.includes('areas') ? (fm.kind === 'state' ? 'state' : 'city') : 'page';
 
   if (!kw) bad('no keyword in frontmatter');
   if (fm.h1 && !norm(fm.h1).includes(norm(kw))) bad(`H1 missing keyword: "${fm.h1}"`);
@@ -63,9 +63,11 @@ for (const file of files) {
   if (kwN > Math.ceil(words / 100)) note(`keyword density high (${kwN} in ~${words} words)`);
   if (!fm.intro || countExact(fm.intro, kw) < 1) bad('keyword missing from intro');
   if (!h2.some((h) => countExact(h, kw) > 0)) bad('keyword missing from all H2s');
-  if (!fm.metaTitle || countExact(fm.metaTitle, kw) < 1) bad('keyword missing from metaTitle');
-  if (!fm.metaDescription || countExact(fm.metaDescription, kw) < 1) bad('keyword missing from metaDescription');
-  if (fm.metaTitle && (fm.metaTitle.length < 55 || fm.metaTitle.length > 60)) bad(`metaTitle ${fm.metaTitle.length} chars (55-60, max 60)`);
+  const tkw = fm.titleKeyword ?? kw;
+  if (!fm.metaTitle || countExact(fm.metaTitle, tkw) < 1) bad(`"${tkw}" missing from metaTitle`);
+  if (!fm.metaDescription || (countExact(fm.metaDescription, kw) < 1 && countExact(fm.metaDescription, tkw) < 1)) bad('keyword missing from metaDescription');
+  const minTitle = kind === 'state' || kind === 'city' ? 45 : 55; // owner's location-title examples run 48-53 chars
+  if (fm.metaTitle && (fm.metaTitle.length < minTitle || fm.metaTitle.length > 60)) bad(`metaTitle ${fm.metaTitle.length} chars (${minTitle}-60, max 60)`);
   if (fm.metaDescription && (fm.metaDescription.length < 135 || fm.metaDescription.length > 145)) bad(`metaDescription ${fm.metaDescription.length} chars (about 140: 135-145)`);
   const nf = (fm.faqs ?? []).length;
   if (nf < 10 || nf > 15) bad(`${nf} FAQs (need 10-15)`);
@@ -74,7 +76,8 @@ for (const file of files) {
   if (mdLinks > 5) bad(`${mdLinks} contextual internal links in body (max 5)`);
   for (const l of links) if (!l.endsWith('/')) bad(`link without trailing slash: ${l}`);
   if (!/<(svg|[A-Z]\w+)|\n\|.+\|\n/.test(text)) bad('no visual (component, svg or table)');
-  const range = { service: [1000, 1800], guide: [1500, 2500] }[kind];
+  const range = { service: [1000, 1800], guide: [1500, 2500], state: [1200, 2200], city: [900, 1800] }[kind];
+  if ((kind === 'city') && !links.has(`/${fm.state}/`)) bad(`city page must link to its state page /${fm.state}/`);
   if (range && (words < range[0] || words > range[1] * 1.1)) note(`~${words} body words (target ${range[0]}-${range[1]})`);
   const raw = fs.readFileSync(file, 'utf8');
   if (/—/.test(raw)) bad('em dash present');

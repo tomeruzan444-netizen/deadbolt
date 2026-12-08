@@ -1,0 +1,62 @@
+---
+/**
+ * Yonkers page infographic: horizontal comparison bars for Westchester's four largest cities
+ * on two housing measures: share of housing units built before 1980, and share of occupied
+ * homes that are renter-occupied. Yonkers is highlighted.
+ * Data: Census Bureau ACS 2020-2024 5-year estimates (tables B25034, B25003), via Census Reporter.
+ * Source listed in src/content/areas/locksmith-yonkers.mdx.
+ */
+const cities = [
+  { n: 'YONKERS', pre: 81.1, rent: 53.8, hi: true },
+  { n: 'NEW ROCHELLE', pre: 75.9, rent: 46.3 },
+  { n: 'MOUNT VERNON', pre: 82.4, rent: 57.1 },
+  { n: 'WHITE PLAINS', pre: 70.5, rent: 49.0 },
+];
+const x0 = 170, span = 460, bh = 18, gap = 10;
+const groups = [
+  { k: 'BUILT BEFORE 1980', sub: 'share of housing units', key: 'pre', y: 52 },
+  { k: 'RENTER-OCCUPIED', sub: 'share of occupied homes', key: 'rent', y: 222 },
+];
+const w = (v: number) => (v / 100) * span;
+---
+<svg class="wcb" viewBox="0 0 720 400" role="img" aria-labelledby="wcb-t wcb-d">
+  <title id="wcb-t">Yonkers compared with New Rochelle, Mount Vernon and White Plains on housing age and renting</title>
+  <desc id="wcb-d">Two sets of horizontal bars from Census Bureau estimates for 2020 to 2024. Share of housing units built before 1980: Yonkers about 81.1 percent, New Rochelle 75.9, Mount Vernon 82.4, White Plains 70.5. Share of occupied homes that are rented: Yonkers about 53.8 percent, New Rochelle 46.3, Mount Vernon 57.1, White Plains 49.0. Yonkers is second on both measures, behind Mount Vernon.</desc>
+  {groups.map((g) => (
+    <g>
+      <text class="gk" x="10" y={g.y - 22}>{g.k}</text>
+      <text class="gs" x="10" y={g.y - 7}>{g.sub}</text>
+      <line class="axis" x1={x0} x2={x0} y1={g.y} y2={g.y + cities.length * (bh + gap) - gap} />
+      <line class="half" x1={x0 + span / 2} x2={x0 + span / 2} y1={g.y} y2={g.y + cities.length * (bh + gap) - gap} />
+      {cities.map((c, i) => {
+        const y = g.y + i * (bh + gap);
+        const v = (c as any)[g.key] as number;
+        return (
+          <g>
+            <text class={c.hi ? 'cn hi' : 'cn'} x={x0 - 10} y={y + 13} text-anchor="end">{c.n}</text>
+            <rect class={c.hi ? 'bar hi' : 'bar'} x={x0} y={y} width={w(v)} height={bh} rx="2" />
+            <text class={c.hi ? 'val hi' : 'val'} x={x0 + w(v) + 8} y={y + 13}>{`${v.toFixed(1)}%`}</text>
+          </g>
+        );
+      })}
+      <text class="tick" x={x0 + span / 2} y={g.y + cities.length * (bh + gap) + 6} text-anchor="middle">50%</text>
+    </g>
+  ))}
+  <text class="foot" x="10" y="388">SOURCE: U.S. CENSUS BUREAU, ACS 2020-2024 5-YEAR ESTIMATES</text>
+</svg>
+
+<style>
+  .wcb { width: 100%; height: auto; font-family: var(--font-mono); }
+  .gk { fill: #7a5a1c; font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+  .gs { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .axis { stroke: #14171c; stroke-width: 1.2; }
+  .half { stroke: #cfc8b8; stroke-width: 1; stroke-dasharray: 3 3; }
+  .cn { fill: #5b6470; font-size: 12px; letter-spacing: .05em; }
+  .cn.hi { fill: currentColor; font-weight: 700; }
+  .bar { fill: #8c949f; }
+  .bar.hi { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .val { fill: #5b6470; font-size: 12px; }
+  .val.hi { fill: currentColor; font-weight: 700; }
+  .tick { fill: #8c949f; font-size: 11px; }
+  .foot { fill: #5b6470; font-size: 11px; letter-spacing: .06em; }
+</style>

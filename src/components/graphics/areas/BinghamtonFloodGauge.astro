@@ -1,0 +1,79 @@
+---
+/**
+ * Binghamton page infographic: a river gauge for the Susquehanna at Binghamton with the
+ * two record crests (NWS/MARFC: 25.73 ft on 9/8/2011, 25.0 ft on 6/28/2006) and flood
+ * stage (14 ft), beside a four-step strip of how we handle a deadbolt after floodwater.
+ * Gauge scale: 11 px per foot, 0 ft at y = 360.
+ */
+const g0 = 360, k = 11;
+const y = (ft: number) => g0 - ft * k;
+const gx = 110, gw = 36;
+const ticks = Array.from({ length: 16 }, (_, i) => i * 2);
+const steps = [
+  { n: 1, t: 'LET IT DRY', s: 'door and frame first' },
+  { n: 2, t: 'TAKE IT APART', s: 'flush silt, check springs' },
+  { n: 3, t: 'TEST THE THROW', s: 'door open, then closed' },
+  { n: 4, t: 'REPAIR OR REPLACE', s: 'by housing and rust' },
+];
+const sx = 430, sy = 70, sh = 66;
+---
+<svg class="bfg" viewBox="0 0 720 400" role="img" aria-labelledby="bfg-t bfg-d">
+  <title id="bfg-t">Susquehanna River record crests at Binghamton, and how we handle a deadbolt after a flood</title>
+  <desc id="bfg-d">Left: a river gauge for the Susquehanna at Binghamton, marked in feet. Flood stage is 14 feet. The record crest of 25.73 feet came on September 8, 2011, and the second highest, 25.0 feet, on June 28, 2006, on a record going back to 1846. Right: four steps for a flooded deadbolt. One, let the door and frame dry. Two, take the lock apart, flush out silt and check the springs. Three, test the bolt's throw with the door open and then closed. Four, decide repair or replace based on the housing and any rust.</desc>
+  <!-- water up to the 2011 crest -->
+  <rect class="water" x={gx} y={y(25.73)} width={gw} height={25.73 * k} />
+  <rect class="gauge" x={gx} y={y(30)} width={gw} height={30 * k} />
+  {ticks.map((t) => (
+    <g>
+      <line class="tick" x1={gx} x2={gx + (t % 10 === 0 ? 18 : 10)} y1={y(t)} y2={y(t)} />
+      <text class="tn" x={gx - 8} y={y(t) + 4} text-anchor="end">{t}</text>
+    </g>
+  ))}
+  <text class="tn" x={gx - 8} y={y(30) - 6} text-anchor="end">FT</text>
+  <!-- flood stage -->
+  <line class="fs" x1={gx - 4} x2={gx + gw + 10} y1={y(14)} y2={y(14)} />
+  <text class="lab" x={gx + gw + 18} y={y(14) + 4}>14 FT FLOOD STAGE</text>
+  <!-- crests -->
+  <line class="crest" x1={gx - 4} x2={gx + gw + 10} y1={y(25.73)} y2={y(25.73)} />
+  <path class="lead" d={`M${gx + gw + 10} ${y(25.73)}L${gx + gw + 22} ${y(25.73) - 18}H${gx + gw + 28}`} />
+  <text class="lab hot" x={gx + gw + 32} y={y(25.73) - 14}>25.73 FT  SEP 2011</text>
+  <line class="crest b" x1={gx - 4} x2={gx + gw + 10} y1={y(25)} y2={y(25)} />
+  <path class="lead" d={`M${gx + gw + 10} ${y(25)}L${gx + gw + 22} ${y(25) + 14}H${gx + gw + 28}`} />
+  <text class="lab" x={gx + gw + 32} y={y(25) + 18}>25.0 FT  JUN 2006</text>
+  <text class="sm" x={gx + gw + 32} y={y(25) + 36}>top two crests since 1846</text>
+  <line class="base" x1="40" x2="380" y1={g0} y2={g0} />
+  <!-- process strip -->
+  <line class="divider" x1="400" x2="400" y1="40" y2="350" />
+  <text class="hd" x={sx} y="44">AFTER THE WATER DROPS</text>
+  {steps.map((st, i) => (
+    <g>
+      <circle class="num" cx={sx + 12} cy={sy + i * sh + 14} r="12" />
+      <text class="numt" x={sx + 12} y={sy + i * sh + 18} text-anchor="middle">{st.n}</text>
+      {i < steps.length - 1 && <line class="link" x1={sx + 12} x2={sx + 12} y1={sy + i * sh + 28} y2={sy + (i + 1) * sh} />}
+      <text class="lab" x={sx + 36} y={sy + i * sh + 12}>{st.t}</text>
+      <text class="sm" x={sx + 36} y={sy + i * sh + 30}>{st.s}</text>
+    </g>
+  ))}
+  <text class="sm" x="40" y="388">GAUGE: NWS / MARFC, SUSQUEHANNA RIVER AT BINGHAMTON</text>
+</svg>
+
+<style>
+  .bfg { width: 100%; height: auto; font-family: var(--font-mono); }
+  .water { fill: #dfe7ee; }
+  .gauge { fill: none; stroke: #14171c; stroke-width: 1.4; }
+  .tick { stroke: #14171c; stroke-width: 1; }
+  .tn { fill: #5b6470; font-size: 11px; }
+  .fs { stroke: #4a525e; stroke-width: 2; stroke-dasharray: 5 3; }
+  .crest { stroke: #b8862b; stroke-width: 3; }
+  .crest.b { stroke: #7a5a1c; stroke-width: 2; }
+  .lead { fill: none; stroke: #8c949f; stroke-width: 1; }
+  .base { stroke: #14171c; stroke-width: 1.2; }
+  .divider { stroke: #cfc8b8; stroke-width: 1; }
+  .hd { fill: #7a5a1c; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 12px; font-weight: 700; }
+  .link { stroke: #b8862b; stroke-width: 1.2; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .lab.hot { fill: #7a5a1c; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+</style>

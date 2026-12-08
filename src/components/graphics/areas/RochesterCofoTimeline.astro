@@ -1,0 +1,78 @@
+---
+/**
+ * Rochester page infographic: horizontal timeline of the rental Certificate of Occupancy cycle
+ * (active C of O due 10/1/2026 for properties under the state lead rules, then an inspection every 3 years),
+ * with door/lock tasks pinned below, and a second lane for the owner-occupied exemption (renewed every 3 years).
+ * Sources: City of Rochester NBD pages, see src/content/areas/locksmith-rochester.mdx. Spacing is schematic.
+ */
+const nodes = [
+  { x: 140, top: 'ACTIVE C OF O DUE', big: 'OCT 1, 2026' },
+  { x: 380, top: 'C OF O INSPECTION', big: '+3 YEARS' },
+  { x: 620, top: 'C OF O INSPECTION', big: '+6 YEARS' },
+];
+const pins = [
+  { x: 80, a: 'WEEK BEFORE', b: 'WALK EVERY DOOR' },
+  { x: 260, a: 'TURNOVER', b: 'REKEY THE UNIT' },
+  { x: 380, a: 'INSPECTION DAY', b: 'VISUAL, IN + OUT' },
+  { x: 500, a: 'TURNOVER', b: 'REKEY THE UNIT' },
+  { x: 620, a: 'INSPECTION DAY', b: 'SAME DOOR CHECKS' },
+];
+const own = [
+  { x: 140, a: 'EXEMPT' },
+  { x: 380, a: 'RENEW EXEMPTION' },
+  { x: 620, a: 'RENEW EXEMPTION' },
+];
+const y1 = 110, y2 = 290;
+---
+<svg class="roc" viewBox="0 0 720 350" role="img" aria-labelledby="roc-t roc-d">
+  <title id="roc-t">Rochester rental Certificate of Occupancy cycle with door tasks</title>
+  <desc id="roc-d">A timeline in two lanes. Top lane, rental property: an active Certificate of Occupancy was due by October 1, 2026 for properties under the state lead rules, followed by a C of O inspection every three years. Door tasks pinned below the line: walk every door the week before each inspection, rekey the unit at each tenant turnover, and expect a visual check of the interior and exterior on inspection day. Bottom lane, owner-occupied one- or two-family house: exempt from inspections, with the exemption renewed every three years.</desc>
+  <text class="lane" x="20" y="28">RENTAL PROPERTY WITH A C OF O</text>
+  <line class="axis" x1="20" x2="696" y1={y1} y2={y1} />
+  <path class="arrow" d={`M696 ${y1 - 6}L708 ${y1}L696 ${y1 + 6}Z`} />
+  {nodes.map((n) => (
+    <g>
+      <text class="sm" x={n.x} y={y1 - 42} text-anchor="middle">{n.top}</text>
+      <text class="big" x={n.x} y={y1 - 22} text-anchor="middle">{n.big}</text>
+      <circle class="node" cx={n.x} cy={y1} r="9" />
+    </g>
+  ))}
+  {pins.map((p) => (
+    <g>
+      <line class="pin" x1={p.x} x2={p.x} y1={y1 + (nodes.some((n) => n.x === p.x) ? 10 : 0)} y2={y1 + 34} />
+      <rect class="tick" x={p.x - 4} y={y1 - 4} width="8" height="8" style={nodes.some((n) => n.x === p.x) ? 'display:none' : ''} />
+      <text class="pa" x={p.x} y={y1 + 52} text-anchor="middle">{p.a}</text>
+      <text class="pb" x={p.x} y={y1 + 68} text-anchor="middle">{p.b}</text>
+    </g>
+  ))}
+  <line class="sep" x1="20" x2="700" y1="210" y2="210" />
+  <text class="lane" x="20" y="238">OWNER-OCCUPIED 1- OR 2-FAMILY HOUSE</text>
+  <line class="axis lt" x1="20" x2="696" y1={y2} y2={y2} />
+  <path class="arrow lt" d={`M696 ${y2 - 6}L708 ${y2}L696 ${y2 + 6}Z`} />
+  {own.map((o) => (
+    <g>
+      <rect class="sq" x={o.x - 8} y={y2 - 8} width="16" height="16" />
+      <text class="pa" x={o.x} y={y2 - 18} text-anchor="middle">{o.a}</text>
+    </g>
+  ))}
+  <text class="foot" x="20" y="336">CYCLE AS DESCRIBED BY CITY OF ROCHESTER NBD. CONFIRM DATES WITH THE C OF O OFFICE.</text>
+</svg>
+
+<style>
+  .roc { width: 100%; height: auto; font-family: var(--font-mono); }
+  .lane { fill: #7a5a1c; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+  .axis { stroke: #14171c; stroke-width: 2; }
+  .axis.lt { stroke: #8c949f; }
+  .arrow { fill: #14171c; }
+  .arrow.lt { fill: #8c949f; }
+  .node { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1.5; }
+  .tick { fill: #14171c; transform-box: fill-box; transform-origin: center; transform: rotate(45deg); }
+  .sq { fill: #fffdf8; stroke: #5b6470; stroke-width: 1.5; }
+  .pin { stroke: #b8862b; stroke-width: 1; stroke-dasharray: 3 2; }
+  .sep { stroke: #cfc8b8; stroke-width: 1; }
+  .big { fill: currentColor; font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .05em; }
+  .pa { fill: #14171c; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; }
+  .pb { fill: #5b6470; font-size: 11px; letter-spacing: .03em; }
+  .foot { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+</style>

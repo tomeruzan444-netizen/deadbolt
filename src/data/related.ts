@@ -92,6 +92,11 @@ export const related: Record<string, RelatedEntry> = {
     services: ['deadbolt-lockout-service', 'deadbolt-lock-installation', 'deadbolt-rekeying', 'commercial-deadbolt-locks'],
     guides: ['deadbolt-installation-cost', 'types-of-deadbolts'],
   },
+  // State and city pages (src/content/areas) share this entry unless they set relatedKey.
+  'area-page': {
+    services: ['deadbolt-lock-repair', 'deadbolt-lock-installation', 'deadbolt-rekeying', 'deadbolt-lockout-service', 'deadbolt-replacement'],
+    guides: ['deadbolt-installation-cost', 'types-of-deadbolts', 'deadbolt-wont-lock'],
+  },
   about: {
     services: ['deadbolt-lock-installation', 'deadbolt-lock-repair', 'deadbolt-lockout-service', 'high-security-deadbolt'],
     guides: ['deadbolt-grades-ansi-bhma', 'types-of-deadbolts'],

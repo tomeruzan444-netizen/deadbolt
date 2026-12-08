@@ -1,0 +1,81 @@
+---
+/**
+ * White Plains page infographic: simplified floor plan of a rental apartment marking every door.
+ * Entry door: deadbolt yes. Bedroom and closet doors: no deadbolt or padlock (White Plains rental
+ * inspection checklist: "No deadbolts/padlocks on interior doors"). Bathroom: privacy lock.
+ * Plan is schematic, not to scale. Source listed in src/content/areas/locksmith-white-plains.mdx.
+ */
+const doors = [
+  { n: 1, x: 385, y: 330, kind: 'yes' },
+  { n: 2, x: 150, y: 170, kind: 'no' },
+  { n: 3, x: 330, y: 170, kind: 'no' },
+  { n: 4, x: 220, y: 170, kind: 'no' },
+  { n: 5, x: 270, y: 130, kind: 'priv' },
+];
+const legend = [
+  { n: '1', kind: 'yes', a: 'ENTRY DOOR', b: 'deadbolt, thumb-turn inside' },
+  { n: '2, 3', kind: 'no', a: 'BEDROOM DOORS', b: 'no deadbolt, no padlock' },
+  { n: '4', kind: 'no', a: 'CLOSET DOOR', b: 'no deadbolt, no padlock' },
+  { n: '5', kind: 'priv', a: 'BATHROOM DOOR', b: 'privacy lock' },
+];
+const lx = 470;
+---
+<svg class="wpp" viewBox="0 0 720 380" role="img" aria-labelledby="wpp-t wpp-d">
+  <title id="wpp-t">Which doors in a White Plains rental apartment may carry a deadbolt</title>
+  <desc id="wpp-d">A schematic apartment plan with two bedrooms, a bathroom, a hall closet and a living and kitchen area. Five doors are numbered. Door one, the entry door, gets a deadbolt with a thumb-turn inside. Doors two and three, the bedroom doors, and door four, the closet door, get no deadbolt and no padlock, following the line on the White Plains rental inspection checklist: no deadbolts or padlocks on interior doors. Door five, the bathroom, gets a privacy lock. Each bedroom keeps a direct path to an egress door or window.</desc>
+  <!-- outer walls -->
+  <rect class="wall" x="30" y="30" width="400" height="300" />
+  <!-- interior walls -->
+  <path class="iw" d="M190 30V170 M290 30V170 M30 170H130 M170 170H200 M240 170H310 M350 170H430 M190 130H255 M285 130H290 M250 130V170" />
+  <!-- door openings drawn as gaps with swing arcs -->
+  <path class="gap" d="M130 170H170 M310 170H350 M200 170H240 M255 130H285 M360 330H410" />
+  <path class="swing" d="M130 170a40 40 0 0 1 40 -40 M310 170a40 40 0 0 1 40 -40 M200 170a40 40 0 0 0 40 40 M255 130a30 30 0 0 0 30 30 M410 330a50 50 0 0 0 -50 -50" />
+  <!-- windows -->
+  <path class="win" d="M60 30H140 M330 30H400 M30 60V130 M430 60V130" />
+  <!-- room labels -->
+  <text class="room" x="62" y="104">BEDROOM</text>
+  <text class="room" x="212" y="84">BATH</text>
+  <text class="room" x="320" y="104">BEDROOM</text>
+  <text class="room" x="196" y="154">CL.</text>
+  <text class="room" x="140" y="262">LIVING / KITCHEN</text>
+  <text class="sm" x="330" y="362">HALLWAY / STAIR</text>
+  {doors.map((d) => (
+    <g>
+      <circle class={`mk ${d.kind}`} cx={d.x} cy={d.y} r="11" />
+      <text class={d.kind === 'yes' ? 'mt dk' : 'mt'} x={d.x} y={d.y + 4} text-anchor="middle">{d.n}</text>
+    </g>
+  ))}
+  <!-- legend -->
+  {legend.map((l, i) => {
+    const y = 56 + i * 64;
+    return (
+      <g>
+        <circle class={`mk ${l.kind}`} cx={lx} cy={y - 4} r="11" />
+        <text class={l.kind === 'yes' ? 'mt dk' : 'mt'} x={lx} y={y} text-anchor="middle">{l.n.charAt(0)}</text>
+        <text class="lab" x={lx + 22} y={y}>{`${l.n}  ${l.a}`}</text>
+        <text class="sm" x={lx + 22} y={y + 18}>{l.b}</text>
+      </g>
+    );
+  })}
+  <text class="sm" x={lx - 11} y="318">Every bedroom: direct path</text>
+  <text class="sm" x={lx - 11} y="334">to an egress door or window</text>
+  <text class="foot" x={lx - 11} y="362">SCHEMATIC, NOT TO SCALE</text>
+</svg>
+
+<style>
+  .wpp { width: 100%; height: auto; font-family: var(--font-mono); }
+  .wall { fill: #fffdf8; stroke: #14171c; stroke-width: 3; }
+  .iw { fill: none; stroke: #14171c; stroke-width: 2; }
+  .gap { fill: none; stroke: #fffdf8; stroke-width: 4; }
+  .swing { fill: none; stroke: #8c949f; stroke-width: 1; stroke-dasharray: 3 2; }
+  .win { fill: none; stroke: #8c949f; stroke-width: 5; }
+  .room { fill: #5b6470; font-size: 11px; letter-spacing: .08em; }
+  .mk.yes { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1.2; }
+  .mk.no { fill: #14171c; }
+  .mk.priv { fill: #8c949f; stroke: #4a525e; stroke-width: 1; }
+  .mt { fill: #fff; font-size: 11px; font-weight: 700; }
+  .mt.dk { fill: #14171c; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .03em; }
+  .foot { fill: #7a5a1c; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+</style>

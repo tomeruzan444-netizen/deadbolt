@@ -1,0 +1,88 @@
+---
+/**
+ * Buffalo page infographic: plan view (ground floor schematic) of a typical two-unit "double".
+ * Four exterior doors, the key each should take, deadbolt positions marked in brass.
+ * Housing figures: ACS 2020-2024 5-year (B25024, B25034), see src/content/areas/locksmith-buffalo.mdx.
+ */
+const doors = [
+  { id: 'A', name: 'LOWER FLAT FRONT DOOR', key: 'LOWER FLAT KEY', bx: 140, by: 376 },
+  { id: 'B', name: 'UPPER FLAT FRONT DOOR', key: 'UPPER FLAT KEY', bx: 340, by: 376 },
+  { id: 'C', name: 'SHARED SIDE / REAR ENTRY', key: 'SHARED KEY, BOTH FLATS', bx: 404, by: 98 },
+  { id: 'D', name: 'LOWER FLAT BACK DOOR', key: 'LOWER FLAT KEY', bx: 278, by: 84 },
+];
+const lx = 448;
+---
+<svg class="bfd" viewBox="0 0 720 440" role="img" aria-labelledby="bfd-t bfd-d">
+  <title id="bfd-t">Which key opens which door in a Buffalo double</title>
+  <desc id="bfd-d">Floor plan of the ground floor of a two-unit house. The lower flat fills most of the floor. A stair hall at the front right leads up to the upper flat, and a shared rear hall sits at the back right. Door A, the lower flat's front door, takes the lower flat key. Door B, the upper flat's front door, takes the upper flat key. Door C, the shared side entry into the rear hall, takes a shared key carried by both households. Door D, from the rear hall into the lower flat, takes the lower flat key. Each door has a deadbolt with a thumb-turn inside, and the owner holds every key. Footnote: about 35 percent of Buffalo housing units are in two-unit buildings and 61 percent were built in 1939 or earlier.</desc>
+  <!-- rooms -->
+  <rect class="rm low" x="40" y="50" width="260" height="300" />
+  <rect class="rm sh" x="300" y="50" width="80" height="120" />
+  <rect class="rm up" x="300" y="170" width="80" height="180" />
+  <rect class="porch" x="40" y="350" width="340" height="22" />
+  <!-- stairs -->
+  {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line class="st" x1="314" x2="366" y1={206 + i * 14} y2={206 + i * 14} />)}
+  <path class="dim" d="M340 314V200 M334 208l6-8 6 8" />
+  <!-- walls with door gaps -->
+  <path class="wall" d="M40 50H380 M380 50V80 M380 116V350 M380 350H360 M320 350H160 M120 350H40V50 M300 50V100 M300 136V350 M300 170H380" />
+  <!-- door leaves + swings -->
+  <path class="leaf" d="M120 350V310 M360 350V310 M380 116H344 M300 136H264" />
+  <path class="swing" d="M160 350A40 40 0 0 0 120 310 M320 350A40 40 0 0 1 360 310 M380 80A36 36 0 0 0 344 116 M300 100A36 36 0 0 0 264 136" />
+  <!-- deadbolts at latch edge -->
+  <rect class="db" x="156" y="344" width="8" height="8" />
+  <rect class="db" x="316" y="344" width="8" height="8" />
+  <rect class="db" x="374" y="76" width="8" height="8" />
+  <rect class="db" x="294" y="96" width="8" height="8" />
+  <!-- room labels -->
+  <text class="room" x="110" y="190">LOWER FLAT</text>
+  <text class="sm" x="307" y="72">REAR HALL</text>
+  <text class="sm" x="307" y="88">SHARED</text>
+  <text class="sm" x="306" y="190">STAIRS UP</text>
+  <text class="porcht" x="210" y="366" text-anchor="middle">FRONT PORCH / STREET</text>
+  <!-- door badges -->
+  {doors.map((d) => (
+    <g>
+      <circle class="num" cx={d.bx} cy={d.by + (d.id === 'A' || d.id === 'B' ? 20 : 0)} r="10" />
+      <text class="numt" x={d.bx} y={d.by + (d.id === 'A' || d.id === 'B' ? 24 : 4)} text-anchor="middle">{d.id}</text>
+    </g>
+  ))}
+  <!-- legend -->
+  <text class="lab" x={lx} y="58">WHO HOLDS WHICH KEY</text>
+  {doors.map((d, i) => (
+    <g>
+      <circle class="num" cx={lx + 10} cy={96 + i * 54} r="10" />
+      <text class="numt" x={lx + 10} y={100 + i * 54} text-anchor="middle">{d.id}</text>
+      <text class="lab" x={lx + 30} y={96 + i * 54}>{d.name}</text>
+      <text class={d.id === 'C' ? 'key b' : 'key'} x={lx + 30} y={114 + i * 54}>{d.key}</text>
+    </g>
+  ))}
+  <text class="key" x={lx} y="322">OWNER: ALL FOUR, OR ONE MASTER KEY</text>
+  <rect class="db" x={lx} y="338" width="8" height="8" />
+  <text class="sm" x={lx + 16} y="346">DEADBOLT, THUMB-TURN INSIDE</text>
+  <text class="foot" x="40" y="414">BUFFALO: ~35% OF HOUSING UNITS ARE IN 2-UNIT BUILDINGS; 61% BUILT 1939 OR EARLIER</text>
+  <text class="sm" x="40" y="432">ACS 2020-2024 5-YEAR ESTIMATES. TYPICAL LAYOUT; YOURS MAY DIFFER.</text>
+</svg>
+
+<style>
+  .bfd { width: 100%; height: auto; font-family: var(--font-mono); }
+  .rm { stroke: none; }
+  .rm.low { fill: #fffdf8; }
+  .rm.sh { fill: #f3e7cc; }
+  .rm.up { fill: #eef0f2; }
+  .porch { fill: #efe2c6; stroke: #7a5a1c; stroke-width: 1; }
+  .wall { fill: none; stroke: #14171c; stroke-width: 4; stroke-linecap: square; }
+  .leaf { fill: none; stroke: #14171c; stroke-width: 1.5; }
+  .swing { fill: none; stroke: #8c949f; stroke-width: 1; stroke-dasharray: 3 3; }
+  .st { stroke: #8c949f; stroke-width: 1; }
+  .dim { fill: none; stroke: #5b6470; stroke-width: 1; }
+  .db { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 12px; font-weight: 700; }
+  .room { fill: #14171c; font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+  .lab { fill: currentColor; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .key { fill: #5b6470; font-size: 11.5px; letter-spacing: .04em; }
+  .key.b { fill: #7a5a1c; font-weight: 700; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .porcht { fill: #7a5a1c; font-size: 11px; letter-spacing: .08em; }
+  .foot { fill: #14171c; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; }
+</style>

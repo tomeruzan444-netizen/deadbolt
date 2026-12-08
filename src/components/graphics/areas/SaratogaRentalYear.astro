@@ -1,0 +1,63 @@
+---
+/**
+ * Saratoga Springs page infographic: one calendar year as a strip, showing the Chapter 136A
+ * cap of 150 short-term rental days against the days the house is not rented, with a
+ * key-handover marker at the start of each stay and the 24/7 local contact under each stay.
+ * The stay dates are an illustrative example; only the 150-day cap, the 50-mile/24-7 contact
+ * rule and the license fees come from sources (src/content/areas/locksmith-saratoga-springs.mdx).
+ */
+const x0 = 30, x1 = 690, y = 120, bh = 44;
+const px = (d: number) => x0 + ((x1 - x0) * d) / 365;
+// example stays: start day, length; lengths add up to the 150-day cap
+const stays = [[12, 20], [70, 30], [150, 25], [200, 35], [290, 40]];
+const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const mStart = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+---
+<svg class="sry" viewBox="0 0 720 330" role="img" aria-labelledby="sry-t sry-d">
+  <title id="sry-t">A Saratoga Springs short-term rental year: 150 rental days and the handovers</title>
+  <desc id="sry-d">A horizontal strip representing one 365-day calendar year. Brass blocks mark five example stays that add up to 150 days, the most a property may be rented short-term per calendar year under Chapter 136A. The rest of the year, at least 215 days, is owner use or empty. A key symbol marks the handover at the start of each stay, and a line under each stay marks the property contact, who must be within 50 miles and available 24/7. Below: the annual license costs $100 for a primary residence or $750 otherwise, and includes a fire department inspection.</desc>
+  <text class="hd" x={x0} y="30">ONE CALENDAR YEAR, 365 DAYS</text>
+  <text class="sm" x={x0} y="50">example stays; the cap is a yearly total, not a season</text>
+  <!-- month ticks -->
+  {mStart.map((d, i) => (
+    <g>
+      <line class="tick" x1={px(d)} x2={px(d)} y1={y - 8} y2={y + bh} />
+      <text class="mo" x={px(d) + 4} y={y - 12}>{months[i]}</text>
+    </g>
+  ))}
+  <rect class="year" x={x0} y={y} width={x1 - x0} height={bh} />
+  {stays.map(([s, l]) => (
+    <g>
+      <rect class="stay" x={px(s)} y={y} width={px(s + l) - px(s)} height={bh} />
+      <path class="key" d={`M${px(s)} ${y - 2}l-6 -12h12z`} />
+      <line class="contact" x1={px(s)} x2={px(s + l)} y1={y + bh + 12} y2={y + bh + 12} />
+    </g>
+  ))}
+  <!-- legend -->
+  <rect class="stay" x={x0} y="206" width="18" height="14" />
+  <text class="lab" x={x0 + 28} y="218">RENTED: 150 DAYS MAX</text>
+  <rect class="year" x="370" y="206" width="18" height="14" />
+  <text class="lab" x="398" y="218">NOT RENTED: 215+ DAYS</text>
+  <path class="key" d={`M${x0 + 9} 252l-6 -12h12z`} />
+  <text class="lab" x={x0 + 28} y="250">KEY OR CODE HANDOVER PER STAY</text>
+  <line class="contact" x1="370" x2="388" y1="246" y2="246" />
+  <text class="lab" x="398" y="250">CONTACT: 50 MI, 24/7</text>
+  <line class="rule" x1={x0} x2={x1} y1="276" y2="276" />
+  <text class="foot" x={x0} y="302">LICENSE: $100 PRIMARY RESIDENCE / $750 OTHERWISE</text>
+  <text class="sm" x={x0} y="320">annual, with a fire department inspection (Chapter 136A)</text>
+</svg>
+
+<style>
+  .sry { width: 100%; height: auto; font-family: var(--font-mono); }
+  .hd { fill: currentColor; font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+  .tick { stroke: #cfc8b8; stroke-width: 1; }
+  .mo { fill: #5b6470; font-size: 11px; }
+  .year { fill: #fffdf8; stroke: #14171c; stroke-width: 1.2; }
+  .stay { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .key { fill: #14171c; }
+  .contact { stroke: #14171c; stroke-width: 3; }
+  .lab { fill: currentColor; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .rule { stroke: #cfc8b8; stroke-width: 1; }
+  .foot { fill: #14171c; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; }
+</style>

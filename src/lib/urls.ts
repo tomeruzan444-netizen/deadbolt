@@ -27,3 +27,13 @@ export const guideCrumbs = (title: string, slug: string): Crumb[] => [
 ];
 
 export const simpleCrumbs = (title: string, url: string): Crumb[] => [HOME, { name: title, url }];
+
+export const AREAS_HUB: Crumb = { name: 'Service Areas', url: '/service-areas/' };
+/** Flat URLs for state and city pages too: /locksmith-new-york/, /locksmith-buffalo/. */
+export const areaUrl = (slug: string) => `/${slug}/`;
+export const areaCrumbs = (title: string, slug: string, parent?: { title: string; slug: string }): Crumb[] => [
+  HOME,
+  AREAS_HUB,
+  ...(parent ? [{ name: parent.title, url: areaUrl(parent.slug) }] : []),
+  { name: title, url: areaUrl(slug) },
+];

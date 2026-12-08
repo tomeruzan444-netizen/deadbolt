@@ -1,0 +1,71 @@
+---
+/**
+ * Albany page infographic: side section of a brick rowhouse entry (stoop, street door,
+ * vestibule, inner/unit door), with numbered callouts for what Albany's Residential
+ * Occupancy Permit inspection checks at each door (ROP brochure items 2 and 4).
+ * Schematic, not to scale. Sources in src/content/areas/locksmith-albany.mdx.
+ */
+const g = 300; // ground line
+const items = [
+  { n: 1, ax: 238, ay: 168, y: 70, label: 'STREET DOOR DEADBOLT', note: 'exit: opens inside, no key' },
+  { n: 2, ax: 276, ay: 206, y: 128, label: 'VESTIBULE', note: 'between street and inner door' },
+  { n: 3, ax: 318, ay: 142, y: 186, label: 'OPTICAL VIEWER', note: 'Albany code: unit doors' },
+  { n: 4, ax: 318, ay: 170, y: 244, label: 'UNIT DOOR DEADBOLT', note: 'lockable, no special knowledge' },
+];
+const lx = 440;
+---
+<svg class="alr" viewBox="0 0 720 360" role="img" aria-labelledby="alr-t alr-d">
+  <title id="alr-t">What Albany's rental inspection checks at a rowhouse entry</title>
+  <desc id="alr-d">Side section of a brick rowhouse entry: steps up a stoop to the street door, a small vestibule, then the inner door. Callout one: the street door deadbolt, which must open from inside without a key because exits cannot need a key or special knowledge. Callout two: the vestibule between the two doors. Callout three: an optical viewer, which Albany City Code requires on residential unit doors. Callout four: the unit door deadbolt, which must lock without special knowledge or devices and work properly. The inspection repeats every 30 months.</desc>
+  <!-- ground and sidewalk -->
+  <line class="ground" x1="20" x2="400" y1={g} y2={g} />
+  <text class="sm" x="30" y={g + 18}>SIDEWALK</text>
+  <!-- stoop steps -->
+  <path class="stoop" d={`M110 ${g} V${g - 20} H130 V${g - 40} H150 V${g - 60} H170 V${g - 80} H232 V${g} Z`} />
+  <text class="sm" x="128" y={g + 18}>STOOP</text>
+  <!-- brick front wall above and beside the street door -->
+  <rect class="brick" x="226" y="30" width="20" height="80" />
+  <path class="hatch" d="M226 46h20M226 62h20M226 78h20M226 94h20" />
+  <!-- street door -->
+  <rect class="door" x="232" y="110" width="9" height={g - 80 - 110} />
+  <circle class="hw" cx="238" cy="168" r="4.5" />
+  <!-- vestibule floor and ceiling -->
+  <line class="ln" x1="241" x2="400" y1={g - 80} y2={g - 80} />
+  <line class="ln" x1="246" x2="400" y1="100" y2="100" />
+  <!-- inner / unit door -->
+  <rect class="door" x="312" y="118" width="9" height={g - 80 - 118} />
+  <circle class="vw" cx="318" cy="142" r="3" />
+  <circle class="hw" cx="318" cy="170" r="4.5" />
+  <text class="sm" x="330" y="94">HALL / UNIT</text>
+  {items.map((it) => (
+    <g>
+      <path class="lead" d={`M${it.ax + 6} ${it.ay}L${lx - 28} ${it.y}H${lx - 10}`} />
+      <circle class="num" cx={lx - 10} cy={it.y} r="10" />
+      <text class="numt" x={lx - 10} y={it.y + 4} text-anchor="middle">{it.n}</text>
+      <text class="lab" x={lx + 8} y={it.y + 1}>{it.label}</text>
+      <text class="sm" x={lx + 8} y={it.y + 18}>{it.note}</text>
+    </g>
+  ))}
+  <rect class="box" x={lx - 22} y="284" width="300" height="34" rx="3" />
+  <text class="boxt" x={lx - 10} y="306">ROP INSPECTION: EVERY 30 MONTHS</text>
+  <text class="sm" x="20" y="346">BRICK ROWHOUSES, 1845-1920: CENTER SQUARE-HUDSON PARK</text>
+</svg>
+
+<style>
+  .alr { width: 100%; height: auto; font-family: var(--font-mono); }
+  .ground { stroke: #14171c; stroke-width: 1.4; }
+  .stoop { fill: #efe2c6; stroke: #7a5a1c; stroke-width: 1.1; }
+  .brick { fill: #e7d3b0; stroke: #7a5a1c; stroke-width: 1; }
+  .hatch { stroke: #b8862b; stroke-width: .8; }
+  .door { fill: #fffdf8; stroke: #14171c; stroke-width: 1.4; }
+  .ln { stroke: #8c949f; stroke-width: 1; }
+  .hw { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .vw { fill: #4a525e; stroke: #14171c; stroke-width: 1; }
+  .lead { fill: none; stroke: #b8862b; stroke-width: 1; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 11px; font-weight: 700; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .box { fill: #14171c; }
+  .boxt { fill: #c9a24a; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+</style>

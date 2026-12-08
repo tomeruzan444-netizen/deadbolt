@@ -1,0 +1,68 @@
+---
+/**
+ * Syracuse page infographic: a single snow-measuring stake, marked with annual snowfall
+ * for upstate New York cities. All figures are National Weather Service values listed in
+ * src/content/areas/locksmith-syracuse.mdx: 1991-2020 normals for Syracuse (127.8 in),
+ * Rochester (102.0), Buffalo (95.4), Binghamton (86.5) and Albany (59.2, July-June season),
+ * plus Syracuse's 2025 calendar-year total (172.9 in).
+ * Scale: 2 px per inch of snow, ground line at y = 400.
+ */
+const g = 400, k = 2;
+const y = (v: number) => g - v * k;
+const marks = [
+  { v: 172.9, ly: 54, label: '172.9 in  SYRACUSE, 2025', note: '4th-snowiest year on record', hot: true },
+  { v: 127.8, ly: 144, label: '127.8 in  SYRACUSE NORMAL', note: '1991-2020 average year', hot: true },
+  { v: 102.0, ly: 190, label: '102.0 in  ROCHESTER' },
+  { v: 95.4, ly: 214, label: '95.4 in  BUFFALO' },
+  { v: 86.5, ly: 238, label: '86.5 in  BINGHAMTON' },
+  { v: 59.2, ly: 282, label: '59.2 in  ALBANY' },
+];
+const ticks = Array.from({ length: 10 }, (_, i) => i * 20);
+const sx = 150, sw = 30, lx = 268;
+---
+<svg class="syss" viewBox="0 0 720 440" role="img" aria-labelledby="syss-t syss-d">
+  <title id="syss-t">Syracuse snowfall on a measuring stake, compared with other upstate New York cities</title>
+  <desc id="syss-d">A vertical snow stake marked in inches from 0 to 180. The highest mark is Syracuse in 2025 at 172.9 inches, its fourth-snowiest year on record. Below it is the Syracuse normal of 127.8 inches, 45.1 inches lower. Further down are the normals for Rochester at 102.0 inches, Buffalo at 95.4, Binghamton at 86.5 and Albany at 59.2. All figures are from the National Weather Service; normals cover 1991 to 2020.</desc>
+  <!-- ground and snowpack to the Syracuse normal -->
+  <line class="ground" x1="60" x2="700" y1={g} y2={g} />
+  <rect class="snow" x={sx} y={y(127.8)} width={sw} height={127.8 * k} />
+  <!-- stake -->
+  <rect class="stake" x={sx} y="30" width={sw} height={g - 30 + 10} />
+  {ticks.map((t) => (
+    <g>
+      <line class="tick" x1={sx} x2={sx + (t % 40 === 0 ? 14 : 8)} y1={y(t)} y2={y(t)} />
+      <text class="tn" x={sx - 8} y={y(t) + 4} text-anchor="end">{t}</text>
+    </g>
+  ))}
+  <text class="tn" x={sx - 8} y="22" text-anchor="end">IN</text>
+  <!-- marks and labels -->
+  {marks.map((m) => (
+    <g>
+      <line class={m.hot ? 'mk hot' : 'mk'} x1={sx - 4} x2={sx + sw + 10} y1={y(m.v)} y2={y(m.v)} />
+      <path class="lead" d={`M${sx + sw + 10} ${y(m.v)}L${lx - 14} ${m.ly}H${lx - 4}`} />
+      <text class={m.hot ? 'lab hot' : 'lab'} x={lx} y={m.ly + 4}>{m.label}</text>
+      {m.note && <text class="sm" x={lx} y={m.ly + 21}>{m.note}</text>}
+    </g>
+  ))}
+  <!-- gap between the 2025 total and the normal -->
+  <path class="dim" d={`M226 ${y(172.9) + 4}V${y(127.8) - 4} M222 ${y(172.9) + 8}l4 -4l4 4 M222 ${y(127.8) - 8}l4 4l4 -4`} />
+  <text class="gap" x="234" y={(y(172.9) + y(127.8)) / 2 + 4}>+45.1</text>
+  <text class="sm" x="60" y="428">NWS DATA. ALBANY IS A JULY-JUNE SEASON NORMAL; SYRACUSE 2025 IS A CALENDAR YEAR.</text>
+</svg>
+
+<style>
+  .syss { width: 100%; height: auto; font-family: var(--font-mono); }
+  .ground { stroke: #14171c; stroke-width: 1.4; }
+  .snow { fill: #eef1f4; }
+  .stake { fill: none; stroke: #14171c; stroke-width: 1.4; }
+  .tick { stroke: #14171c; stroke-width: 1; }
+  .tn { fill: #5b6470; font-size: 11px; }
+  .mk { stroke: #4a525e; stroke-width: 2; }
+  .mk.hot { stroke: #b8862b; stroke-width: 3; }
+  .lead { fill: none; stroke: #8c949f; stroke-width: 1; }
+  .lab { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .lab.hot { fill: #7a5a1c; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+  .dim { fill: none; stroke: #b8862b; stroke-width: 1.2; }
+  .gap { fill: #7a5a1c; font-size: 12px; font-weight: 700; }
+</style>

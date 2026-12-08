@@ -1,0 +1,99 @@
+---
+/**
+ * Newburgh page infographic: cutaway face view of the lock stile of a 19th-century
+ * stile-and-rail door. Left: a new 2-1/8 in face bore cut next to the existing mortise lock
+ * pocket leaves only thin wood between the two. Right: the old lock stays in its pocket and a
+ * surface-mounted rim deadbolt goes on the inside face, needing only a small cylinder hole.
+ * The only dimension shown is the standard 2-1/8 in face bore. Schematic, not to scale.
+ */
+const notes = [
+  { x: 20, l: 'A', t: 'NEW 2-1/8 IN FACE BORE' },
+  { x: 20, l: 'B', t: 'OLD MORTISE LOCK POCKET' },
+  { x: 20, l: 'C', t: 'THIN WOOD LEFT BETWEEN' },
+  { x: 380, l: 'D', t: 'RIM DEADBOLT, INSIDE FACE' },
+  { x: 380, l: 'E', t: 'SMALL CYLINDER HOLE ONLY' },
+  { x: 380, l: 'F', t: 'OLD LOCK KEPT IN POCKET' },
+];
+const panel = (ox: number) => ({ ox, sx: ox + 150, ex: ox + 280 });
+const L = panel(20), R = panel(380);
+---
+<svg class="nbss" viewBox="0 0 720 440" role="img" aria-labelledby="nbss-t nbss-d">
+  <title id="nbss-t">Why boring a new deadbolt next to an old mortise lock weakens a 19th-century door, compared with a rim deadbolt</title>
+  <desc id="nbss-d">Two cutaway views of the lock stile of an old stile-and-rail door, the vertical board along the lock edge. Left: a new 2-1/8 inch face bore for a modern deadbolt is cut just above the existing mortise lock pocket, leaving only a thin band of wood between the bore and the pocket, where the stile can split. Right: the old mortise lock stays in its pocket, and a rim deadbolt is screwed to the inside face of the door above it, needing only a small hole for its cylinder, with its keeper mounted on the frame.</desc>
+
+  <text class="ttl" x="20" y="26">BORED BESIDE THE OLD POCKET</text>
+  <text class="ttl" x="380" y="26">RIM DEADBOLT INSTEAD</text>
+  <line class="div" x1="360" x2="360" y1="40" y2="330" />
+
+  {[L, R].map((p) => (
+    <g>
+      <rect class="panel" x={p.ox + 20} y="44" width={p.sx - p.ox - 26} height="286" />
+      <rect class="rail" x={p.ox + 20} y="196" width={p.sx - p.ox - 26} height="22" />
+      <rect class="stile" x={p.sx} y="44" width={p.ex - p.sx} height="286" />
+      <rect class="jamb" x={p.ex + 6} y="44" width="24" height="286" />
+      <rect class="pocket" x={p.ex - 70} y="182" width="70" height="104" />
+      <rect class="case" x={p.ex - 64} y="188" width="64" height="92" />
+      <circle class="knob" cx={p.ex - 38} cy="240" r="6" />
+      <rect class="kh" x={p.ex - 40} y="256" width="4" height="10" />
+    </g>
+  ))}
+
+  <!-- left: new bore + cross bore, thin wood band, split -->
+  <rect class="xbore" x="230" y="124" width="70" height="16" />
+  <circle class="bore" cx="232" cy="132" r="38" />
+  <rect class="thin" x="210" y="170" width="70" height="12" />
+  <path class="crack" d="M214 170 l-8 10 l6 6 l-10 12 l5 7" />
+  <path class="dim" d="M194 80 h76 M194 74 v12 M270 74 v12" />
+  <text class="sm" x="168" y="68">2-1/8 IN</text>
+  <text class="tag" x="232" y="137" text-anchor="middle">A</text>
+  <text class="tag dk" x="268" y="300">B</text>
+  <text class="tag dk" x="290" y="180">C</text>
+
+  <!-- right: rim deadbolt on inside face, keeper on frame, small cylinder hole -->
+  <rect class="rim" x="566" y="104" width="78" height="44" rx="3" />
+  <rect class="keeper" x="648" y="110" width="40" height="32" rx="2" />
+  <rect class="rimbolt" x="636" y="120" width="20" height="10" />
+  <circle class="cyl" cx="590" cy="126" r="9" />
+  <text class="tag dk" x="610" y="98">D</text>
+  <text class="tag dk" x="568" y="168">E</text>
+  <text class="tag dk" x="628" y="300">F</text>
+
+  <line class="rule" x1="10" x2="710" y1="346" y2="346" />
+  {notes.map((n, i) => (
+    <g>
+      <circle class="num" cx={n.x + 10} cy={368 + (i % 3) * 22} r="9" />
+      <text class="numt" x={n.x + 10} y={372 + (i % 3) * 22} text-anchor="middle">{n.l}</text>
+      <text class="lab" x={n.x + 26} y={372 + (i % 3) * 22}>{n.t}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .nbss { width: 100%; height: auto; font-family: var(--font-mono); }
+  .panel { fill: #f6efe0; stroke: #8c949f; stroke-width: 1; }
+  .rail { fill: #efe2c6; stroke: #8c949f; stroke-width: 1; }
+  .stile { fill: #efe2c6; stroke: #7a5a1c; stroke-width: 1.3; }
+  .jamb { fill: #d9cdb2; stroke: #7a5a1c; stroke-width: 1; }
+  .pocket { fill: #fffdf8; stroke: #14171c; stroke-width: 1; stroke-dasharray: 4 3; }
+  .case { fill: #8c949f; stroke: #4a525e; stroke-width: 1; }
+  .knob { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1; }
+  .kh { fill: #14171c; }
+  .bore { fill: #fffdf8; stroke: #14171c; stroke-width: 1.3; }
+  .xbore { fill: #fffdf8; stroke: #14171c; stroke-width: 1; }
+  .thin { fill: #b8862b; opacity: .55; }
+  .crack { fill: none; stroke: #9b2c2c; stroke-width: 1.5; }
+  .dim { fill: none; stroke: #5b6470; stroke-width: 1; }
+  .rim { fill: #c9a24a; stroke: #7a5a1c; stroke-width: 1.2; }
+  .keeper { fill: #4a525e; stroke: #14171c; stroke-width: 1; }
+  .rimbolt { fill: #14171c; }
+  .cyl { fill: #fffdf8; stroke: #14171c; stroke-width: 1.2; stroke-dasharray: 3 2; }
+  .div, .rule { stroke: #cfc8b8; stroke-width: 1; }
+  .div { stroke-dasharray: 3 3; }
+  .ttl { fill: currentColor; font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .tag { fill: #14171c; font-size: 13px; font-weight: 700; }
+  .tag.dk { fill: #14171c; }
+  .num { fill: #14171c; }
+  .numt { fill: #fff; font-size: 11px; font-weight: 700; }
+  .lab { fill: currentColor; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .sm { fill: #5b6470; font-size: 11px; letter-spacing: .04em; }
+</style>
