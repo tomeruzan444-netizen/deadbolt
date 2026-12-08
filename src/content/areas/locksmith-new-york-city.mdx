@@ -121,6 +121,8 @@ sources:
 ---
 import NycApartmentDoor from '../../components/graphics/areas/NycApartmentDoor.astro';
 import Figure from '../../components/Figure.astro';
+import Photo from '../../components/Photo.astro';
+import uwsRowhousesPhoto from '../../assets/photos/upper-west-side-rowhouses-west-96th-street.jpg';
 import Callout from '../../components/Callout.astro';
 
 ## What the city requires on an apartment door
@@ -177,6 +179,13 @@ If your landlord's deadbolt is stiff only in summer, note the dates and the weat
 The Landmarks Preservation Commission oversees more than 38,000 properties, most of them in 157 historic districts. For lock work, its guidance is reassuring: replacing broken window and door hardware is on the list of work that needs no LPC permit.
 
 The line moves when the job grows.
+
+<Photo
+  src={uwsRowhousesPhoto}
+  alt="A row of brownstone and limestone rowhouses with high stoops on West 96th Street on the Upper West Side"
+  caption="Rowhouses built in 1891-92 at 22-32 West 96th Street, between Central Park West and Columbus Avenue. On a stoop entry like these, check the landmark status before anyone changes the door or its hardware."
+  credit={{"author": "Beyond My Ken", "source": "https://commons.wikimedia.org/wiki/File:22-32_West_96th_Street.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"}}
+/>
 
 Replacing the front door itself, adding exterior hardware that changes how the building looks, or cutting a new opening for a lock on a historic door can count as exterior work, and LPC says exterior projects generally need a permit, even on parts not visible from the street.
 
